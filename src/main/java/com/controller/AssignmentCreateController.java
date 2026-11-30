@@ -79,6 +79,14 @@ public class AssignmentCreateController extends HttpServlet {
       return;
     }
 
+    // 値が空ならassignment_create.jspにフォワード
+    if(assignmentTitle.isBlank()){
+      // エラーメッセージをリクエストスコープに保存させてフォワード
+      request.setAttribute("msgError", "課題名が入力されていません。");
+      request.getRequestDispatcher("/WEB-INF/assignment_create.jsp").forward(request, response);
+      return;
+    }
+s
 
     // セッションを取り出す
     HttpSession session = request.getSession(false);
