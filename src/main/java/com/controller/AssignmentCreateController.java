@@ -100,8 +100,8 @@ public class AssignmentCreateController extends HttpServlet {
       request.setAttribute("msgError", "課題に含める問題が1つもチェックされていません。");
 
       try {
-        // 問題データリストを取ってくる
-        loadListQuestion(request);
+          // 問題データリストを取ってくる
+          loadListQuestion(request);
       }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
           e.printStackTrace();
@@ -111,6 +111,18 @@ public class AssignmentCreateController extends HttpServlet {
       }
 
       request.getRequestDispatcher("/WEB-INF/assignment_create.jsp").forward(request, response);
+      return;
+    }
+
+    // 問題IDをString[]からint[]に変換する処理
+    // 通常の操作ではありえないが、F12開発ツールとかでcheck_question_idが数値以外のもので送られてしまうときがあるので
+    // NumberFormatをcatchするようにしておく
+    try{
+      int[] checkQuestionNumberId = checkQuestionIdParseInt(checkQuestionList);
+    }catch(NumberFormatException e){
+      e.printStackTrace();
+      // 不正なリクエスト400
+      response.sendError(HttpServletResponse.SC_BAD_REQUEST);
       return;
     }
 
@@ -168,7 +180,7 @@ public class AssignmentCreateController extends HttpServlet {
     // check_question_idのリスト群をString[]からint[]にする
     int[] checkQuestionIdNumberList = new int[checkQuestionList.length];
 
-    for(int i = 1; i < checkQuestionList.length; i++){
+    for(int i = 0; i < checkQuestionList.length; i++){
       checkQuestionIdNumberList[i] = Integer.parseInt(checkQuestionList[i]);
     }
     return checkQuestionIdNumberList;   
