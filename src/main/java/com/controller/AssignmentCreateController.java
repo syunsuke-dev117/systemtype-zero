@@ -63,7 +63,7 @@ public class AssignmentCreateController extends HttpServlet {
 
     // 課題名とチェックしたIDを取得する
     String assignmentTitle      = request.getParameter("assignment_name");
-    // チェックしたIDは複数なので受け取り型は文字列配列→Logicにわたす際はintなので数値にする
+    // チェックしたIDは複数なので受け取り型は文字列配列→Logicにわたす際はintなので数値にする→行：○○付近の処理
     String[] checkQuestionList = request.getParameterValues("check_question_id");
 
     // 課題名がnullなら即sendError
@@ -139,6 +139,9 @@ public class AssignmentCreateController extends HttpServlet {
         try{
           Assignment asssignmentInfo = new AssignmentLogic().saveAssignment(assignmentTitle, loginUser.getLoginId());
 
+          // 3.の処理
+          
+
           return;
         }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
@@ -158,5 +161,16 @@ public class AssignmentCreateController extends HttpServlet {
       // 問題データリストを取ってくる
       List<Question> listQuestions = new QuestionLogic().findAll();
       request.setAttribute("listQuestions", listQuestions);
-  } 
+  }
+  
+  // Logicクラスにはint型として問題IDを入れるため
+  private int[] checkQuestionIdParseInt(String[] checkQuestionList) throws NumberFormatException{ 
+    // check_question_idのリスト群をString[]からint[]にする
+    int[] checkQuestionIdNumberList = new int[checkQuestionList.length];
+
+    for(int i = 1; i < checkQuestionList.length; i++){
+      checkQuestionIdNumberList[i] = Integer.parseInt(checkQuestionList[i]);
+    }
+    return checkQuestionIdNumberList;   
+  }
 }
