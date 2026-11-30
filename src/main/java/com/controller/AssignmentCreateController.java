@@ -34,7 +34,7 @@ public class AssignmentCreateController extends HttpServlet {
     // ロールチェック
     // 講師だけ課題作成ページにアクセスできるようにする
     if ("instructor".equals(loginUser.getRole())){
-      
+
       try {
         // 問題データリストを取ってくる
         loadListQuestion(request);
@@ -66,7 +66,7 @@ public class AssignmentCreateController extends HttpServlet {
     // チェックしたIDは複数なので受け取り型は文字列配列→Logicにわたす際はintなので数値にする
     String[] checkQuestionList = request.getParameterValues("check_question_id");
 
-    // 課題名とチェックしたIDがnullなら即sendError
+    // 課題名がnullなら即sendError
     if(assignmentTitle == null){
       // 400:不正リクエストエラー
       response.sendError(HttpServletResponse.SC_BAD_REQUEST);
@@ -94,9 +94,23 @@ public class AssignmentCreateController extends HttpServlet {
       return;
     }
 
+    // checkQuestionListにチェックが入らずにボタンを押される場合も想定内エラーなのでsendErrorではなくforwardで課題作成フォームに戻す
     if(checkQuestionList == null){
-      // 400:不正リクエストエラー
-      response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+      // エラーメッセージをリクエストスコープに保存させてフォワード
+      request.setAttribute("msgError", "課題に含める問題が1つもチェックされていません。");
+
+      try {
+        // 問題データリストを取ってくる
+        loadListQuestion(request);
+      }catch(SQLException e){
+          // SQLエラー関連はログに詳細を記したい
+          e.printStackTrace();
+          // ブラウザ側は500エラーと表示
+          response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+          return;
+      }
+
+      request.getRequestDispatcher("/WEB-INF/assignment_create.jsp").forward(request, response);
       return;
     }
 
