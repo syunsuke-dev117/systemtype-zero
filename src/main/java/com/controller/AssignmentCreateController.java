@@ -66,6 +66,17 @@ public class AssignmentCreateController extends HttpServlet {
     // チェックしたIDは複数なので受け取り型は文字列配列→Logicにわたす際はintなので数値にする
     String[] checkQuestionList = request.getParameterValues("check_question_id");
 
+    // 課題名とチェックしたIDがnullなら即sendError
+    if(assignmentTitle == null){
+      // 400:不正リクエストエラー
+      response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+    }
+
+    if(checkQuestionList == null){
+      // 400:不正リクエストエラー
+      response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+    }
+
 
     // セッションを取り出す
     HttpSession session = request.getSession(false);
