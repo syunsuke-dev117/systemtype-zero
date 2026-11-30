@@ -34,11 +34,10 @@ public class AssignmentCreateController extends HttpServlet {
     // ロールチェック
     // 講師だけ課題作成ページにアクセスできるようにする
     if ("instructor".equals(loginUser.getRole())){
-
+      
       try {
         // 問題データリストを取ってくる
-        List<Question> listQuestions = new QuestionLogic().findAll();
-        request.setAttribute("listQuestions", listQuestions);
+        loadListQuestion(request);
         
       }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
@@ -47,6 +46,7 @@ public class AssignmentCreateController extends HttpServlet {
           response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
           return;
       }
+      
 
        // assignment_create.jspへ転送
       request.getRequestDispatcher("/WEB-INF/assignment_create.jsp").forward(request, response);
@@ -80,8 +80,7 @@ public class AssignmentCreateController extends HttpServlet {
 
       try {
         // 問題データリストを取ってくる
-        List<Question> listQuestions = new QuestionLogic().findAll();
-        request.setAttribute("listQuestions", listQuestions);
+        loadListQuestion(request);
         
       }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
@@ -139,4 +138,11 @@ public class AssignmentCreateController extends HttpServlet {
     // それ以外は権限ないので403エラー
     response.sendError(HttpServletResponse.SC_FORBIDDEN);
   }
+
+  // doGet,doPostともにクラス内部で使うため
+  private void loadListQuestion(HttpServletRequest request) throws SQLException {
+      // 問題データリストを取ってくる
+      List<Question> listQuestions = new QuestionLogic().findAll();
+      request.setAttribute("listQuestions", listQuestions);
+  } 
 }
