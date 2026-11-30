@@ -70,11 +70,13 @@ public class AssignmentCreateController extends HttpServlet {
     if(assignmentTitle == null){
       // 400:不正リクエストエラー
       response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+      return;
     }
 
     if(checkQuestionList == null){
       // 400:不正リクエストエラー
       response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+      return;
     }
 
 
