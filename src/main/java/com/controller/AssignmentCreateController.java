@@ -63,8 +63,9 @@ public class AssignmentCreateController extends HttpServlet {
 
     // 課題名とチェックしたIDを取得する
     String assignmentTitle      = request.getParameter("assignment_name");
-    // チェックしたIDは複数なので受け取り型は文字列配列
+    // チェックしたIDは複数なので受け取り型は文字列配列→Logicにわたす際はintなので数値にする
     String[] checkQuestionList = request.getParameterValues("check_question_id");
+
 
     // セッションを取り出す
     HttpSession session = request.getSession(false);
@@ -86,10 +87,11 @@ public class AssignmentCreateController extends HttpServlet {
         // 3. 課題IDを取得したのちにチェックした問題IDとともに課題問題表に保存する
         // 4.課題問題表に保存後は、JOINを使って問題表と課題問題表を結合させたデータを抽出して表示させる
         // Ex. Logicクラスでnullチェックなどを設ける
+        // Ex2.トランザクション補助クラスをつけるべきかどうか。(まず簡易な動くものをつくってみてから考える)
 
-        // 2. まで完了して課題表に課題名が入っていることを動作確認済み
         try{
           Assignment asssignmentInfo = new AssignmentLogic().saveAssignment(assignmentTitle, loginUser.getLoginId());
+
           return;
         }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
