@@ -73,20 +73,33 @@ public class AssignmentCreateController extends HttpServlet {
       return;
     }
 
+    // 値が空ならassignment_create.jspにフォワード
+    if(assignmentTitle.isBlank()){
+      // エラーメッセージをリクエストスコープに保存させてフォワード
+      request.setAttribute("msgError", "課題名が入力されていません。");
+
+      try {
+        // 問題データリストを取ってくる
+        List<Question> listQuestions = new QuestionLogic().findAll();
+        request.setAttribute("listQuestions", listQuestions);
+        
+      }catch(SQLException e){
+          // SQLエラー関連はログに詳細を記したい
+          e.printStackTrace();
+          // ブラウザ側は500エラーと表示
+          response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+          return;
+      }
+
+      request.getRequestDispatcher("/WEB-INF/assignment_create.jsp").forward(request, response);
+      return;
+    }
+
     if(checkQuestionList == null){
       // 400:不正リクエストエラー
       response.sendError(HttpServletResponse.SC_BAD_REQUEST);
       return;
     }
-
-    // 値が空ならassignment_create.jspにフォワード
-    if(assignmentTitle.isBlank()){
-      // エラーメッセージをリクエストスコープに保存させてフォワード
-      request.setAttribute("msgError", "課題名が入力されていません。");
-      request.getRequestDispatcher("/WEB-INF/assignment_create.jsp").forward(request, response);
-      return;
-    }
-s
 
     // セッションを取り出す
     HttpSession session = request.getSession(false);
