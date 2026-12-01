@@ -9,23 +9,6 @@ import com.model.AssignmentQuestion.AssignmentQuestionDAO;
 public class AssignmentLogic {
     // AssignmentControllerとDAOの仲介役
 
-    /*  
-    public Assignment saveAssignment(String assignmentTitle, int instructorCreatedById) throws SQLException{
-
-        try (Connection cn = ConnectionManager.getConnection()) {
-            // DAOを呼び、課題名をDAOに渡す。
-            Assignment assignmentInfo = new AssignmentDAO(cn).saveAssignment(assignmentTitle, instructorCreatedById);
-            return assignmentInfo;
-        }
-    }
-        */
-    
-    // 自分用メモ
-    // 1つにまとめる場合は戻り値はvoidでよい。
-    // Accountデータクラスはいる。→課題保存時のDAOの保存メソッドの戻り値として受け取る必要があるため。
-    // 仮引数もそのままでよさそう。→いや、checkQuestionが入るため変えないといけない。
-    // 受け取ったら次に課題問題DAOへ
-
     public void saveAssignment(String assignmentTitle, int instructorCreatedById, int[] checkQuestionIdList) throws SQLException{
 
         try (Connection cn = ConnectionManager.getConnection()) {
