@@ -37,6 +37,7 @@ public class AssignmentLogic {
             }catch(SQLException e){
                 // 何かしら問題が起きたら保存前に戻す
                 cn.rollback();
+                throw e;
             }
             
         }
