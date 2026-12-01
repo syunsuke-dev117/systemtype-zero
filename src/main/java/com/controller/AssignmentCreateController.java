@@ -11,9 +11,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 import com.model.AccountLogin.LoginUser;
-import com.model.Assignment.Assignment;
 import com.model.Assignment.AssignmentLogic;
-import com.model.AssignmentQuestion.AssignmentQuestionLogic;
 import com.model.Question.Question;
 import com.model.Question.QuestionLogic;
 
@@ -140,18 +138,15 @@ public class AssignmentCreateController extends HttpServlet {
     // ロールチェック
     // 講師以外は課題を保存する権限がないので、ここで弾く
     if("instructor".equals(loginUser.getRole())){
-        // 3. 課題IDを取得したのちにチェックした問題IDとともに課題問題表に保存する
-        // 4.課題問題表に保存後は、JOINを使って問題表と課題問題表を結合させたデータを抽出して表示させる
+        // 残り.課題問題表に保存後は、JOINを使って問題表と課題問題表を結合させたデータを抽出して表示させる
         // Ex. Logicクラスでnullチェックなどを設ける
-        // Ex2.トランザクション補助クラスをつけるべきかどうか。(まず簡易な動くものをつくってみてから考える)
 
         try{
-          // 課題と講師IDを保存する
-          Assignment assignment = new AssignmentLogic().saveAssignment(assignmentTitle, loginUser.getLoginId());
-          
-          // 上記結果から識別発行された課題IDとユーザがチェックした問題IDを保存する
-          AssignmentQuestionLogic assignmentQuestionLogic = new AssignmentQuestionLogic();
-          assignmentQuestionLogic.saveAssignmentQuestion(assignment.getAssignmentId(), checkQuestionNumberId);
+          // 課題を保存する
+          AssignmentLogic assignmentLogic = new AssignmentLogic();
+          assignmentLogic.saveAssignment(assignmentTitle, loginUser.getLoginId(), checkQuestionNumberId);
+
+          // TBD: 残りのタスクとともに後々のブランチで追加する
           return;
         }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
