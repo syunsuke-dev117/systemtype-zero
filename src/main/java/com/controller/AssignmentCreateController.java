@@ -151,7 +151,7 @@ public class AssignmentCreateController extends HttpServlet {
           sessionLoginInfo.setAttribute("loginUser", loginUser);
 
           HttpSession sessionAssignmentInfo = request.getSession(false);
-          sessionAssignmentInfo.setAttribute("assignment_id", assignment.getAssignmentId());
+          sessionAssignmentInfo.setAttribute("assignment", assignment);
           response.sendRedirect(request.getContextPath() + "/AssignmentPreview");
           return;
         }catch(SQLException e){

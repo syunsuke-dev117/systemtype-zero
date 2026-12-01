@@ -15,6 +15,10 @@
 <!-- フォームは使うかもしれないのでコメントアウトしておく -->
 <!-- <form action="<c:url value='/AssignmentPreview' />" method="post"> -->
 
+  <div>
+    <h2><b><c:out value="${assignmentTitle}" /></b></h2>
+  </div>
+
   <%-- 問題を表示 --%>
   <c:forEach var="q" items="${listAssignmentPreview}" varStatus="st">
     <div>
