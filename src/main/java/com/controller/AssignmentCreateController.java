@@ -152,7 +152,7 @@ public class AssignmentCreateController extends HttpServlet {
 
           HttpSession sessionAssignmentInfo = request.getSession(false);
           sessionAssignmentInfo.setAttribute("assignment_id", assignment.getAssignmentId());
-          response.sendRedirect(request.getContextPath() + "/AssignmentCreateComplete");
+          response.sendRedirect(request.getContextPath() + "/AssignmentPreview");
           return;
         }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
