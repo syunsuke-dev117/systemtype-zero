@@ -12,6 +12,7 @@ import java.util.List;
 
 import com.model.AccountLogin.LoginUser;
 import com.model.Assignment.AssignmentLogic;
+import com.model.Assignment.Assignment;
 import com.model.Question.Question;
 import com.model.Question.QuestionLogic;
 
@@ -127,13 +128,13 @@ public class AssignmentCreateController extends HttpServlet {
     }
 
     // セッションを取り出す
-    HttpSession session = request.getSession(false);
+    HttpSession sessionLoginInfo = request.getSession(false);
     // セッションがない またloginUserがnullの場合
-    if (session == null || session.getAttribute("loginUser") == null){
+    if (sessionLoginInfo == null || sessionLoginInfo.getAttribute("loginUser") == null){
       response.sendRedirect(request.getContextPath() + "/Login");
       return;
     }
-    LoginUser loginUser = (LoginUser)session.getAttribute("loginUser");
+    LoginUser loginUser = (LoginUser)sessionLoginInfo.getAttribute("loginUser");
     
     // ロールチェック
     // 講師以外は課題を保存する権限がないので、ここで弾く
@@ -143,10 +144,15 @@ public class AssignmentCreateController extends HttpServlet {
 
         try{
           // 課題を保存する
-          AssignmentLogic assignmentLogic = new AssignmentLogic();
-          assignmentLogic.saveAssignment(assignmentTitle, loginUser.getLoginId(), checkQuestionNumberId);
+          Assignment assignment = new AssignmentLogic().saveAssignment(assignmentTitle, loginUser.getLoginId(), checkQuestionNumberId);
 
-          // TBD: 残りのタスクとともに後々のブランチで追加する
+          // 新しくもうひとつ課題ID用のセッション:sessionAssignmentInfoと
+          // 使いまわしのログイン情報のセッション:sessionLoginInfoを活用する
+          sessionLoginInfo.setAttribute("loginUser", loginUser);
+
+          HttpSession sessionAssignmentInfo = request.getSession(false);
+          sessionAssignmentInfo.setAttribute("assignment", assignment);
+          response.sendRedirect(request.getContextPath() + "/AssignmentPreview");
           return;
         }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい

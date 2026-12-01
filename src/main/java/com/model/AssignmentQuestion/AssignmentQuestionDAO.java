@@ -15,7 +15,7 @@ public class AssignmentQuestionDAO {
     // どの課題が、どの問題に何番目に入っているのか保存する
     public void saveAssignmentQuestion(int questionNumber, int assignmentId, int questionId) throws SQLException{
         // 問題番号、課題ID、問題IDを保存する
-        String insertSql = "INSERT INTO assignment_questions (question_number, assignment_id, question_id) VALUES\n" + //
+        String insertSql = "INSERT INTO assignment_questions (question_number, assignment_id, question_id) VALUES " + 
                         "(?, ?, ?)";
 
         /* PreparedStatementの作成

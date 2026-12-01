@@ -9,7 +9,7 @@ import com.model.AssignmentQuestion.AssignmentQuestionDAO;
 public class AssignmentLogic {
     // AssignmentControllerとDAOの仲介役
 
-    public void saveAssignment(String assignmentTitle, int instructorCreatedById, int[] checkQuestionIdList) throws SQLException{
+    public Assignment saveAssignment(String assignmentTitle, int instructorCreatedById, int[] checkQuestionIdList) throws SQLException{
 
         try (Connection cn = ConnectionManager.getConnection()) {
 
@@ -33,6 +33,7 @@ public class AssignmentLogic {
 
                 // まとめてコミット
                 cn.commit();
+                return assignmentInfo;
 
             }catch(SQLException e){
                 // 何かしら問題が起きたら保存前に戻す
