@@ -149,7 +149,9 @@ public class AssignmentCreateController extends HttpServlet {
 
         try{
           // 課題と講師IDを保存する
-          Assignment assignment = new AssignmentLogic().saveAssignment(assignmentTitle, loginUser.getLoginId());
+          // 戻り値なしなのでここも修正
+          AssignmentLogic assignmentLogic = new AssignmentLogic();
+          assignmentLogic.saveAssignment(assignmentTitle, loginUser.getLoginId(), checkQuestionNumberId);
           
           // 上記結果から識別発行された課題IDとユーザがチェックした問題IDを保存する
           // AssignmentQuestionLogic assignmentQuestionLogic = new AssignmentQuestionLogic();
