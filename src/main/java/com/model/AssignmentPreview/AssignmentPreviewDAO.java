@@ -45,7 +45,7 @@ public class AssignmentPreviewDAO {
                         res.getString("q.choice_a"),
                         res.getString("q.choice_b"),
                         res.getString("q.choice_c"),
-                        res.getString("q.choice_d"),
+                        res.getString("q.choice_d")
                     );
                     listAssignmentPreview.add(ap);
                 }
