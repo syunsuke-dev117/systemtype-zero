@@ -7,9 +7,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.model.Assignment.Assignment;
-import com.model.Question.Question;
-
 public class AssignmentPreviewDAO {
     // DB接続時に必要なConnectionを宣言
     private Connection cn;
@@ -39,13 +36,13 @@ public class AssignmentPreviewDAO {
                 // 問題データがあればlistAssignmentPreviewリストに追加でいれていく
                 while(res.next()){
                     AssignmentPreview ap = new AssignmentPreview(
-                        res.getInt("aq.question_number"),
-                        res.getString("q.question_body"),
-                        res.getString("q.question_code"),
-                        res.getString("q.choice_a"),
-                        res.getString("q.choice_b"),
-                        res.getString("q.choice_c"),
-                        res.getString("q.choice_d")
+                        res.getInt("question_number"),
+                        res.getString("question_body"),
+                        res.getString("question_code"),
+                        res.getString("choice_a"),
+                        res.getString("choice_b"),
+                        res.getString("choice_c"),
+                        res.getString("choice_d")
                     );
                     listAssignmentPreview.add(ap);
                 }
