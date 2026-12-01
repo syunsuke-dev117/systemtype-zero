@@ -49,6 +49,7 @@ public class AssignmentPreviewController extends HttpServlet {
     }catch(SQLException e){
       e.printStackTrace();
       response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+      return;
     }
     
     // JSPで表示できるようにrequestに入れる
