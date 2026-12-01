@@ -140,18 +140,20 @@ public class AssignmentCreateController extends HttpServlet {
     // ロールチェック
     // 講師以外は課題を保存する権限がないので、ここで弾く
     if("instructor".equals(loginUser.getRole())){
-        // 3. 課題IDを取得したのちにチェックした問題IDとともに課題問題表に保存する
-        // 4.課題問題表に保存後は、JOINを使って問題表と課題問題表を結合させたデータを抽出して表示させる
+        // 残り.課題問題表に保存後は、JOINを使って問題表と課題問題表を結合させたデータを抽出して表示させる
         // Ex. Logicクラスでnullチェックなどを設ける
-        // Ex2.トランザクション補助クラスをつけるべきかどうか。(まず簡易な動くものをつくってみてから考える)
+        // Ex2.トランザクション導入する(課題と課題問題の保存を1つにまとめる作業)
+
+        // 自分用
+        // 課題と課題問題をまとめる際には、実引数にcheckQuestionNumberIdを追加する
 
         try{
           // 課題と講師IDを保存する
           Assignment assignment = new AssignmentLogic().saveAssignment(assignmentTitle, loginUser.getLoginId());
           
           // 上記結果から識別発行された課題IDとユーザがチェックした問題IDを保存する
-          AssignmentQuestionLogic assignmentQuestionLogic = new AssignmentQuestionLogic();
-          assignmentQuestionLogic.saveAssignmentQuestion(assignment.getAssignmentId(), checkQuestionNumberId);
+          // AssignmentQuestionLogic assignmentQuestionLogic = new AssignmentQuestionLogic();
+          // assignmentQuestionLogic.saveAssignmentQuestion(assignment.getAssignmentId(), checkQuestionNumberId);
           return;
         }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
