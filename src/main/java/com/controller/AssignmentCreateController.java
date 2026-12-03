@@ -19,6 +19,7 @@ import com.model.Category.Category;
 import com.model.Category.CategoryLogic;
 import com.model.Genre.Genre;
 import com.model.Genre.GenreLogic;
+import com.google.gson.Gson;
 
 @WebServlet("/AssignmentCreate")
 public class AssignmentCreateController extends HttpServlet {
@@ -55,8 +56,17 @@ public class AssignmentCreateController extends HttpServlet {
         List<Category> listCategories = new CategoryLogic().findCategory();
         List<Genre>    listGenres     = new GenreLogic().findGenre();  
 
+        // google api のGSONを使ってJSONに変換する
+        Gson gson   = new Gson();
+        String jsonCategories = gson.toJson(listCategories);
+        String jsonGenres     = gson.toJson(listGenres);
+
+        request.setAttribute("jsonCategories", jsonCategories);
+        request.setAttribute("jsonGenres", jsonGenres);
+
+        // カテゴリーとジャンルの絞り込み機能を実装までコメント化
         // 問題データリストを取ってくる
-        loadListQuestion(request);
+        // loadListQuestion(request);
         
       }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
