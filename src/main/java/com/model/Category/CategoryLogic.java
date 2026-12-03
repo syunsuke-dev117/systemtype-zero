@@ -11,8 +11,8 @@ public class CategoryLogic {
         
         try(Connection cn = ConnectionManager.getConnection()){
             // カテゴリーデータ取得
-            List<Category> listCategory = new CategoryDAO(cn).findCategory();
-            return listCategory;
+            List<Category> listCategories = new CategoryDAO(cn).findCategory();
+            return listCategories;
         }  
     }
 
