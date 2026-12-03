@@ -17,6 +17,8 @@ import com.model.Question.Question;
 import com.model.Question.QuestionLogic;
 import com.model.Category.Category;
 import com.model.Category.CategoryLogic;
+import com.model.Genre.Genre;
+import com.model.Genre.GenreLogic;
 
 @WebServlet("/AssignmentCreate")
 public class AssignmentCreateController extends HttpServlet {
@@ -39,7 +41,7 @@ public class AssignmentCreateController extends HttpServlet {
 
       try {
         /*
-          1.カテゴリーとジャンルをリストで取得する
+          1.カテゴリーとジャンルをリストで取得する ☑
           2.リストをJSONにしてJSP(javascript)側に渡す
           3.JavaScript側でカテゴリーを選ぶと、その中から対象のジャンルを絞りこむ
           補足
@@ -51,7 +53,7 @@ public class AssignmentCreateController extends HttpServlet {
           6.問題データがあったら、画面に表示させる
         */
         List<Category> listCategories = new CategoryLogic().findCategory();
-
+        List<Genre>    listGenres     = new GenreLogic().findGenre();  
 
         // 問題データリストを取ってくる
         loadListQuestion(request);
