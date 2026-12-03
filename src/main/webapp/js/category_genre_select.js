@@ -40,6 +40,6 @@ categoryOption.addEventListener("change", function(){
     }
 
     // ジャンルを選べるようにする
-    genreOption.disabled = true;
+    genreOption.disabled = false;
     return;
 })
