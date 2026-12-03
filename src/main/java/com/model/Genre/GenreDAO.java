@@ -1,4 +1,4 @@
-package com.model.Category;
+package com.model.Genre;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
