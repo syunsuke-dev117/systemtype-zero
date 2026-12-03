@@ -43,8 +43,8 @@ public class AssignmentCreateController extends HttpServlet {
       try {
         /*
           1.カテゴリーとジャンルをリストで取得する ☑
-          2.リストをJSONにしてJSP(javascript)側に渡す
-          3.JavaScript側でカテゴリーを選ぶと、その中から対象のジャンルを絞りこむ
+          2.リストをJSONにしてJSP(javascript)側に渡す ☑
+          3.JavaScript側でカテゴリーを選ぶと、その中から対象のジャンルを絞りこむ ☑
           補足
           　ジャンルを絞り込んで選択したあとはどうする？
             　-方針決定
