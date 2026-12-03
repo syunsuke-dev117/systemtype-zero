@@ -12,6 +12,19 @@
   <h2>ログイン中の講師:<c:out value="${sessionScope.loginUser.loginName}" /></h2>
   <h3><c:out value="${msgError}" /></h3>
 
+<div>
+<select id="categoryOption">
+  <option value="">カテゴリー選択</option>
+</select>
+</div>
+
+<!-- カテゴリーが選択されるまで選択できないようにする -->
+<div>
+<select id="genreOption" disabled>
+  <option value="">ジャンル選択</option>
+</select>
+</div>
+
 <form action="<c:url value='/AssignmentCreate' />" method="post">
 
   <div>
@@ -46,8 +59,15 @@
     </div>
   </c:forEach>
 
-  <button type="submit">課題作成</button>
+  <!-- 一旦課題作成ボタンは押せなくしておく。理想はジャンル選択後にAjaxで問題を取って表示されたときに押せるようにする感じ --> 
+  <button type="submit" disabled>課題作成</button>
 </form>
+
+<!-- java→javascriptへデータを受け渡す -->
+<script type="application/json" id="categoryList">${jsonCategories}</script>
+<script type="application/json" id="genreList">${jsonGenres}</script>
+<!-- jsとリンク -->
+<script src="${pageContext.request.contextPath}/js/category_genre_select.js"></script>
 
 </body>
 </html>
