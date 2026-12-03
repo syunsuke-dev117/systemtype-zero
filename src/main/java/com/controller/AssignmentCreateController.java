@@ -15,6 +15,8 @@ import com.model.Assignment.AssignmentLogic;
 import com.model.Assignment.Assignment;
 import com.model.Question.Question;
 import com.model.Question.QuestionLogic;
+import com.model.Category.Category;
+import com.model.Category.CategoryLogic;
 
 @WebServlet("/AssignmentCreate")
 public class AssignmentCreateController extends HttpServlet {
@@ -36,6 +38,21 @@ public class AssignmentCreateController extends HttpServlet {
     if ("instructor".equals(loginUser.getRole())){
 
       try {
+        /*
+          1.カテゴリーとジャンルをリストで取得する
+          2.リストをJSONにしてJSP(javascript)側に渡す
+          3.JavaScript側でカテゴリーを選ぶと、その中から対象のジャンルを絞りこむ
+          補足
+          　ジャンルを絞り込んで選択したあとはどうする？
+            　-方針決定
+          　　　→画面遷移や再読み込みせずにJavaScriptを仲介にAjaxを活用して非同期で同一画面で問題データを表示させるようにする
+          4.JavaScript側でジャンルIDをもとにサーバにリクエスト
+          5.サーバ側でジャンルIDから絞り込みをしたSQL文を抽出させてJavaScriptに渡す
+          6.問題データがあったら、画面に表示させる
+        */
+        List<Category> listCategories = new CategoryLogic().findCategory();
+
+
         // 問題データリストを取ってくる
         loadListQuestion(request);
         
