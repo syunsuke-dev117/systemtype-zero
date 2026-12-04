@@ -65,7 +65,7 @@ public class AssignmentCreateController extends HttpServlet {
         request.setAttribute("jsonGenres", jsonGenres);
 
         // カテゴリーとジャンルの絞り込み機能を実装までコメント化
-        // 問題データリストを取ってくる
+        // 問題データリストを取ってくる→別の新Servletで表示するから削除予定
         // loadListQuestion(request);
         
       }catch(SQLException e){
