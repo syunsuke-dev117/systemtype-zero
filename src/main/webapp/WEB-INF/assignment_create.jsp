@@ -32,32 +32,28 @@
     <input type="text" id="assignment_name" name="assignment_name" maxlength="100">
   </div>
 
-  <%-- 問題データが空の場合 --%>
-  <c:if test="${empty listQuestions}">
-    <p>問題がまだ空です。管理者に問い合わせてください。</p>
-  </c:if>
 
-  <%-- 問題を表示 --%>
-  <c:forEach var="q" items="${listQuestions}" varStatus="st">
-    <div>
-        <input type="checkbox" id="${q.questionId}" name="check_question_id" value=<c:out value="${q.questionId}"/>>
-        <label for="${q.questionId}"><b>第<c:out value="${st.count}"/>問</b> <c:out value="${q.questionBody}"/></label>
+<!-- 問題を表示させる場所 --> 
+<div id="questionFieldArea"></div>
 
-      <%-- コードがある問題はさらに表示 --%>
-      <c:if test="${not empty q.questionCode}">
-        <pre><c:out value="${q.questionCode}" /></pre>
-      </c:if>
+<!-- 問題の雛形(何も表示されていないがJS側で詳細を設定する) -->
+<template id="questionTemplate">
+  <div class="question">
+    <label>
+      <input type="checkbox" name="check_question_id">
+      <b class="question-number"></b>
+      <span class="question-body"></span>
+    </label>
 
-      <%-- 4択問題 --%>
-      <ul>
-        <li>A. <c:out value="${q.choiceA}" /></li>
-        <li>B. <c:out value="${q.choiceB}" /></li>
-        <li>C. <c:out value="${q.choiceC}" /></li>
-        <li>D. <c:out value="${q.choiceD}" /></li>
-      </ul>
-
-    </div>
-  </c:forEach>
+    <pre class="question-code"></pre>
+    <ul>
+      <li class="choice-a"></li>
+      <li class="choice-b"></li>
+      <li class="choice-c"></li>
+      <li class="choice-d"></li>
+    </ul>
+  </div>
+</template>
 
   <!-- 一旦課題作成ボタンは押せなくしておく。理想はジャンル選択後にAjaxで問題を取って表示されたときに押せるようにする感じ --> 
   <button type="submit" disabled>課題作成</button>
@@ -68,6 +64,7 @@
 <script type="application/json" id="genreList">${jsonGenres}</script>
 <!-- jsとリンク -->
 <script src="${pageContext.request.contextPath}/js/category_genre_select.js"></script>
+<script src="${pageContext.request.contextPath}/js/question_ajax.js"></script>
 
 </body>
 </html>
