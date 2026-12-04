@@ -16,6 +16,12 @@ public class QuestionSearchController extends HttpServlet{
     try{
        // ブラウザ側からのジャンルIDを取得する
       int genreId = Integer.parseInt(request.getParameter("genre_id"));
+
+      if(genreId < 0){
+        response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+      }
+
+      
     }catch(NumberFormatException e){
       // 数値以外なら400エラー
       response.sendError(HttpServletResponse.SC_BAD_REQUEST);
