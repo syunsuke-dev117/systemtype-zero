@@ -39,17 +39,8 @@ public class AssignmentCreateController extends HttpServlet {
     if ("instructor".equals(loginUser.getRole())){
 
       try {
-        // カテゴリーとジャンルのオブジェクトデータを取得する
-        List<Category> listCategories = new CategoryLogic().findCategory();
-        List<Genre>    listGenres     = new GenreLogic().findGenre();  
-
-        // google api のGSONを使ってJSONに変換する
-        Gson gson   = new Gson();
-        String jsonCategories = gson.toJson(listCategories);
-        String jsonGenres     = gson.toJson(listGenres);
-
-        request.setAttribute("jsonCategories", jsonCategories);
-        request.setAttribute("jsonGenres", jsonGenres);
+          // カテゴリー/ジャンルリスト取得してJSON渡し
+          setJsonCategoryGenreData(request);
         
       }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
@@ -90,17 +81,8 @@ public class AssignmentCreateController extends HttpServlet {
       request.setAttribute("msgError", "課題名が入力されていません。");
 
       try {
-        // カテゴリーとジャンルのオブジェクトデータを取得する
-        List<Category> listCategories = new CategoryLogic().findCategory();
-        List<Genre>    listGenres     = new GenreLogic().findGenre();  
-
-        // google api のGSONを使ってJSONに変換する
-        Gson gson   = new Gson();
-        String jsonCategories = gson.toJson(listCategories);
-        String jsonGenres     = gson.toJson(listGenres);
-
-        request.setAttribute("jsonCategories", jsonCategories);
-        request.setAttribute("jsonGenres", jsonGenres);
+          // カテゴリー/ジャンルリスト取得してJSON渡し
+          setJsonCategoryGenreData(request);
         
       }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
@@ -120,17 +102,8 @@ public class AssignmentCreateController extends HttpServlet {
       request.setAttribute("msgError", "課題に含める問題が1つもチェックされていません。");
 
       try {
-        　// カテゴリーとジャンルのオブジェクトデータを取得する
-          List<Category> listCategories = new CategoryLogic().findCategory();
-          List<Genre>    listGenres     = new GenreLogic().findGenre();  
-
-          // google api のGSONを使ってJSONに変換する
-          Gson gson   = new Gson();
-          String jsonCategories = gson.toJson(listCategories);
-          String jsonGenres     = gson.toJson(listGenres);
-
-          request.setAttribute("jsonCategories", jsonCategories);
-          request.setAttribute("jsonGenres", jsonGenres);
+          // カテゴリー/ジャンルリスト取得してJSON渡し
+          setJsonCategoryGenreData(request);
       }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
           e.printStackTrace();
@@ -204,5 +177,20 @@ public class AssignmentCreateController extends HttpServlet {
       checkQuestionIdNumberList[i] = Integer.parseInt(checkQuestionList[i]);
     }
     return checkQuestionIdNumberList;   
+  }
+
+  // カテゴリー/ジャンルリストを取得して、JSON渡しする共通の箇所がおおいので専用のprivateなメソッドを作成
+  private void setJsonCategoryGenreData(HttpServletRequest request) throws SQLException{
+    // カテゴリーとジャンルのオブジェクトデータを取得する
+    List<Category> listCategories = new CategoryLogic().findCategory();
+    List<Genre>    listGenres     = new GenreLogic().findGenre();  
+
+    // google api のGSONを使ってJSONに変換する
+    Gson gson   = new Gson();
+    String jsonCategories = gson.toJson(listCategories);
+    String jsonGenres     = gson.toJson(listGenres);
+
+    request.setAttribute("jsonCategories", jsonCategories);
+    request.setAttribute("jsonGenres", jsonGenres);
   }
 }
