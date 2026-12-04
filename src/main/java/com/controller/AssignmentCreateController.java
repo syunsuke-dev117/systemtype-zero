@@ -108,8 +108,16 @@ public class AssignmentCreateController extends HttpServlet {
       request.setAttribute("msgError", "課題名が入力されていません。");
 
       try {
-        // 問題データリストを取ってくる
-        loadListQuestion(request);
+        List<Category> listCategories = new CategoryLogic().findCategory();
+        List<Genre>    listGenres     = new GenreLogic().findGenre();  
+
+        // google api のGSONを使ってJSONに変換する
+        Gson gson   = new Gson();
+        String jsonCategories = gson.toJson(listCategories);
+        String jsonGenres     = gson.toJson(listGenres);
+
+        request.setAttribute("jsonCategories", jsonCategories);
+        request.setAttribute("jsonGenres", jsonGenres);
         
       }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
@@ -129,8 +137,16 @@ public class AssignmentCreateController extends HttpServlet {
       request.setAttribute("msgError", "課題に含める問題が1つもチェックされていません。");
 
       try {
-          // 問題データリストを取ってくる
-          loadListQuestion(request);
+          List<Category> listCategories = new CategoryLogic().findCategory();
+          List<Genre>    listGenres     = new GenreLogic().findGenre();  
+
+          // google api のGSONを使ってJSONに変換する
+          Gson gson   = new Gson();
+          String jsonCategories = gson.toJson(listCategories);
+          String jsonGenres     = gson.toJson(listGenres);
+
+          request.setAttribute("jsonCategories", jsonCategories);
+          request.setAttribute("jsonGenres", jsonGenres);
       }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
           e.printStackTrace();
@@ -168,7 +184,6 @@ public class AssignmentCreateController extends HttpServlet {
     // ロールチェック
     // 講師以外は課題を保存する権限がないので、ここで弾く
     if("instructor".equals(loginUser.getRole())){
-        // 残り.課題問題表に保存後は、JOINを使って問題表と課題問題表を結合させたデータを抽出して表示させる
         // Ex. Logicクラスでnullチェックなどを設ける
 
         try{

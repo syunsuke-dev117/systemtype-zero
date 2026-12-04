@@ -56,7 +56,7 @@
 </template>
 
   <!-- 一旦課題作成ボタンは押せなくしておく。理想はジャンル選択後にAjaxで問題を取って表示されたときに押せるようにする感じ --> 
-  <button type="submit" disabled>課題作成</button>
+  <button type="submit">課題作成</button>
 </form>
 
 <!-- java→javascriptへデータを受け渡す -->
