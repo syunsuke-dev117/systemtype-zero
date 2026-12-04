@@ -25,6 +25,7 @@ public class QuestionSearchController extends HttpServlet{
 
       if(genreId < 0){
         response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+        return;
       }
 
       // 対象ジャンルに対しての問題集を取得する
