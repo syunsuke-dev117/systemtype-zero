@@ -12,7 +12,14 @@ public class QuestionSearchController extends HttpServlet{
   @Override 
   protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException , IOException {
     response.setContentType("text/html; charset=UTF-8");
-    // ブラウザ側からのジャンルIDを取得する
-    // TBD:
+
+    try{
+       // ブラウザ側からのジャンルIDを取得する
+      int genreId = Integer.parseInt(request.getParameter("genre_id"));
+    }catch(NumberFormatException e){
+      // 数値以外なら400エラー
+      response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+    }
+   
   }
 }
