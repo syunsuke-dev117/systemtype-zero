@@ -13,8 +13,6 @@ import java.util.List;
 import com.model.AccountLogin.LoginUser;
 import com.model.Assignment.AssignmentLogic;
 import com.model.Assignment.Assignment;
-import com.model.Question.Question;
-import com.model.Question.QuestionLogic;
 import com.model.Category.Category;
 import com.model.Category.CategoryLogic;
 import com.model.Genre.Genre;
@@ -41,32 +39,8 @@ public class AssignmentCreateController extends HttpServlet {
     if ("instructor".equals(loginUser.getRole())){
 
       try {
-        /*
-          1.カテゴリーとジャンルをリストで取得する ☑
-          2.リストをJSONにしてJSP(javascript)側に渡す ☑
-          3.JavaScript側でカテゴリーを選ぶと、その中から対象のジャンルを絞りこむ ☑
-          補足
-          　ジャンルを絞り込んで選択したあとはどうする？
-            　-方針決定
-          　　　→画面遷移や再読み込みせずにJavaScriptを仲介にAjaxを活用して非同期で同一画面で問題データを表示させるようにする
-          4.JavaScript側でジャンルIDをもとにサーバにリクエスト
-          5.サーバ側でジャンルIDから絞り込みをしたSQL文を抽出させてJavaScriptに渡す
-          6.問題データがあったら、画面に表示させる
-        */
-        List<Category> listCategories = new CategoryLogic().findCategory();
-        List<Genre>    listGenres     = new GenreLogic().findGenre();  
-
-        // google api のGSONを使ってJSONに変換する
-        Gson gson   = new Gson();
-        String jsonCategories = gson.toJson(listCategories);
-        String jsonGenres     = gson.toJson(listGenres);
-
-        request.setAttribute("jsonCategories", jsonCategories);
-        request.setAttribute("jsonGenres", jsonGenres);
-
-        // カテゴリーとジャンルの絞り込み機能を実装までコメント化
-        // 問題データリストを取ってくる
-        // loadListQuestion(request);
+          // カテゴリー/ジャンルリスト取得してJSON渡し
+          setJsonCategoryGenreData(request);
         
       }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
@@ -76,7 +50,6 @@ public class AssignmentCreateController extends HttpServlet {
           return;
       }
       
-
        // assignment_create.jspへ転送
       request.getRequestDispatcher("/WEB-INF/assignment_create.jsp").forward(request, response);
       return;
@@ -108,8 +81,8 @@ public class AssignmentCreateController extends HttpServlet {
       request.setAttribute("msgError", "課題名が入力されていません。");
 
       try {
-        // 問題データリストを取ってくる
-        loadListQuestion(request);
+          // カテゴリー/ジャンルリスト取得してJSON渡し
+          setJsonCategoryGenreData(request);
         
       }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
@@ -129,8 +102,8 @@ public class AssignmentCreateController extends HttpServlet {
       request.setAttribute("msgError", "課題に含める問題が1つもチェックされていません。");
 
       try {
-          // 問題データリストを取ってくる
-          loadListQuestion(request);
+          // カテゴリー/ジャンルリスト取得してJSON渡し
+          setJsonCategoryGenreData(request);
       }catch(SQLException e){
           // SQLエラー関連はログに詳細を記したい
           e.printStackTrace();
@@ -168,7 +141,6 @@ public class AssignmentCreateController extends HttpServlet {
     // ロールチェック
     // 講師以外は課題を保存する権限がないので、ここで弾く
     if("instructor".equals(loginUser.getRole())){
-        // 残り.課題問題表に保存後は、JOINを使って問題表と課題問題表を結合させたデータを抽出して表示させる
         // Ex. Logicクラスでnullチェックなどを設ける
 
         try{
@@ -195,13 +167,6 @@ public class AssignmentCreateController extends HttpServlet {
     // それ以外は権限ないので403エラー
     response.sendError(HttpServletResponse.SC_FORBIDDEN);
   }
-
-  // doGet,doPostともにクラス内部で使うため
-  private void loadListQuestion(HttpServletRequest request) throws SQLException {
-      // 問題データリストを取ってくる
-      List<Question> listQuestions = new QuestionLogic().findAll();
-      request.setAttribute("listQuestions", listQuestions);
-  }
   
   // Logicクラスにはint型として問題IDを入れるため
   private int[] checkQuestionIdParseInt(String[] checkQuestionList) throws NumberFormatException{ 
@@ -212,5 +177,20 @@ public class AssignmentCreateController extends HttpServlet {
       checkQuestionIdNumberList[i] = Integer.parseInt(checkQuestionList[i]);
     }
     return checkQuestionIdNumberList;   
+  }
+
+  // カテゴリー/ジャンルリストを取得して、JSON渡しする共通の箇所がおおいので専用のprivateなメソッドを作成
+  private void setJsonCategoryGenreData(HttpServletRequest request) throws SQLException{
+    // カテゴリーとジャンルのオブジェクトデータを取得する
+    List<Category> listCategories = new CategoryLogic().findCategory();
+    List<Genre>    listGenres     = new GenreLogic().findGenre();  
+
+    // google api のGSONを使ってJSONに変換する
+    Gson gson   = new Gson();
+    String jsonCategories = gson.toJson(listCategories);
+    String jsonGenres     = gson.toJson(listGenres);
+
+    request.setAttribute("jsonCategories", jsonCategories);
+    request.setAttribute("jsonGenres", jsonGenres);
   }
 }

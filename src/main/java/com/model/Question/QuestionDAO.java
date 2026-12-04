@@ -15,17 +15,18 @@ public class QuestionDAO {
         this.cn = cn;
     }
 
-    // DBに入っている問題情報をすべて算出する
-    // QuestionLogicに問題データを返すためfindAllを作成した
-    public List<Question> findAll() throws SQLException{
+    // 対象のジャンルに対して問題を絞り込む
+    public List<Question> findQuestionGenre(int genre_id) throws SQLException{
 
-        String sql = "SELECT * FROM questions";
+        String sql = "SELECT * FROM questions WHERE genre_id = ?";
         List<Question> listQuestions = new ArrayList<>();
         
         /* PreparedStatementの作成
         *  パラメータの設定
            SQL文の実行              */
         try (PreparedStatement stmt = cn.prepareStatement(sql)){
+
+            stmt.setInt(1, genre_id);
 
             try (ResultSet res = stmt.executeQuery()){
                 // 問題データがあればlistQuestionsリストに追加でいれていく
