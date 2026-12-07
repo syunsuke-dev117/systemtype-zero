@@ -12,8 +12,11 @@
   <h2>ログイン中の講師:<c:out value="${sessionScope.loginUser.loginName}" /></h2>
   <h3><c:out value="${msgError}" /></h3>
 
-<!-- フォームは使うかもしれないのでコメントアウトしておく -->
-<!-- <form action="<c:url value='/AssignmentPreview' />" method="post"> -->
+<!-- PDF作成時はAssignmentPdfのURLに遷移する -->
+<form action="<c:url value='/AssignmentPdf' />" method="get">
+  <input type="hidden" name="assignment_id" value="<c:out value='${assignmentId}' />"> 
+  <button type="submit">PDFをダウンロード</button>
+</form>
 
   <div>
     <h2><b><c:out value="${assignmentTitle}" /></b></h2>
@@ -39,8 +42,6 @@
 
     </div>
   </c:forEach>
-
-<!-- </form> -->
 
 </body>
 </html>
