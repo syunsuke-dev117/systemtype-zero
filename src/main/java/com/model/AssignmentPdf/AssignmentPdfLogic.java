@@ -46,7 +46,44 @@ public class AssignmentPdfLogic {
 
                 // 本文
                 cs.setFont(font, 12);
-                cs.newLineAtOffset(0, -20);
+                // 前回の場所が軸となっている
+                // これだとタイトルから-20下にずらしたということになる
+                // cs.newLineAtOffset(0, -20);
+                cs.newLineAtOffset(0, -30);
+
+                // 1問ずつpdfページに記載する
+                for(AssignmentPreview ap : listAssignment){
+                    // 問題文
+                    cs.showText("第"+ ap.getQuestionNumber() +"問 "+ ap.getQuestionBody());
+                    cs.newLineAtOffset(0, -25);
+                    
+                    // コードはある場合はページに記載する
+                    if(ap.getQuestionCode() != null && !ap.getQuestionCode().isBlank()){
+                        // 改行ごとに分割させて表示させる \Rの正規表現で「どの種類の改行でも」という意味
+                        for(String code : ap.getQuestionCode().split("\\R")){
+                            cs.showText(" "+ code);
+                            cs.newLineAtOffset(0, -20);
+                        }
+                    }
+
+                    // コードと選択肢の間の余白
+                    cs.newLineAtOffset(0, -20);
+
+                    // 各選択肢
+                    cs.showText("A. "+ ap.getChoiceA());
+                    cs.newLineAtOffset(150, 0);
+
+                    cs.showText("B. "+ ap.getChoiceB());
+                    cs.newLineAtOffset(150, 0);
+
+                    cs.showText("C. "+ ap.getChoiceC());
+                    cs.newLineAtOffset(150, 0);
+
+                    cs.showText("D. "+ ap.getChoiceD());
+                    cs.newLineAtOffset(150, 0);
+
+                }
+
 
                 cs.endText();
             }
