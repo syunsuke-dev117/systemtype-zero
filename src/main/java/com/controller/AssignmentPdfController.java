@@ -56,10 +56,12 @@ public class AssignmentPdfController extends HttpServlet{
             e.getStackTrace();
             // 不正なリクエスト：400エラー
             response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+            return;
         }catch(SQLException e){
             e.printStackTrace();
             // DB関連エラー：500エラー
             response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            return;
         }
         
         // pdf_screenへ転送
