@@ -65,6 +65,7 @@ public class AssignmentPreviewController extends HttpServlet {
 
   }
 
+  // AssignmentPdfControllerでも同じ処理が入っている→クラス化した方が良さそう
   private void loadListAssignmentPreview(HttpServletRequest request, int assignmentId) throws SQLException {
     // プレビュー用のデータリストを取ってくる
     List<AssignmentPreview> listAssignmentPreview = new AssignmentPreviewLogic().findAssignmentPreview(assignmentId);
