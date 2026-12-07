@@ -16,6 +16,8 @@ import com.model.AssignmentPreview.AssignmentPreview;
 
 public class AssignmentPdfLogic {
     // PDF化
+    // 現状戻り値はbyte[]だがbase64ライブラリを活用してバイトから文字列に変換させる専用のprivateなメソッドを作成する予定
+    // 上記実装理由：ここのクラスしか使わなそうだし。
     public byte[] assignmentPdf(List<AssignmentPreview> listAssignment) throws IOException{
 
         // PDDocumentを用意
@@ -39,7 +41,7 @@ public class AssignmentPdfLogic {
 
                 // タイトル
                 cs.setFont(font, 20);
-                // 位置(左から〇〇, 下から〇〇)
+                // 位置(左から〇〇, 下から〇〇) 文字の初期位置
                 cs.newLineAtOffset(50,800);
                 // 文字
                 cs.showText("課題(´・ω・｀)");
@@ -48,9 +50,11 @@ public class AssignmentPdfLogic {
                 cs.setFont(font, 12);
                 // 前回の場所が軸となっている
                 // これだとタイトルから-20下にずらしたということになる
+                // yは変わる
                 // cs.newLineAtOffset(0, -20);
                 cs.newLineAtOffset(0, -30);
 
+                System.out.println(listAssignment.size());
                 // 1問ずつpdfページに記載する
                 for(AssignmentPreview ap : listAssignment){
                     // 問題文
@@ -66,25 +70,31 @@ public class AssignmentPdfLogic {
                         }
                     }
 
-                    // コードと選択肢の間の余白
-                    cs.newLineAtOffset(0, -20);
+                    // コードと選択肢の間の余白と選択肢を右に少しだけずらす(見栄えが悪いので...)
+                    cs.newLineAtOffset(15, -10);
 
+                    /*
+                        横表示も考えたが、選択肢の文字が長い場合は他の選択肢の文字と被る可能性があるため縦表示とする
+                    */
                     // 各選択肢
                     cs.showText("A. "+ ap.getChoiceA());
-                    cs.newLineAtOffset(150, 0);
+                    cs.newLineAtOffset(0, -20);
 
                     cs.showText("B. "+ ap.getChoiceB());
-                    cs.newLineAtOffset(150, 0);
+                    cs.newLineAtOffset(0, -20);
 
                     cs.showText("C. "+ ap.getChoiceC());
-                    cs.newLineAtOffset(150, 0);
+                    cs.newLineAtOffset(0, -20);
 
                     cs.showText("D. "+ ap.getChoiceD());
-                    cs.newLineAtOffset(150, 0);
+                    cs.newLineAtOffset(0, -30);
+
+                    // 次の問題文から右にずれると困るので、-15をしてプラスマイナス0にする
+                    cs.newLineAtOffset(-15, -0);
 
                 }
 
-
+                // 記載を終える
                 cs.endText();
             }
 
