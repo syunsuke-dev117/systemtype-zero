@@ -55,8 +55,10 @@ public class AssignmentPreviewController extends HttpServlet {
     // JSPで表示できるようにrequestに入れる
     request.setAttribute("loginUser", loginUser);
     request.setAttribute("assignmentTitle", assignment.getAssignmentTitle());
+    // 課題IDはPDF用に使うため画面に表示させないけど、セッション領域に保持しておくため
+    request.setAttribute("assignmentId", assignment.getAssignmentId());
 
-    // 課題情報セッションに保存したAssignmentオブジェクト領域は削除する(古い情報を持ち続けないため)
+    // 課題情報セッションに保存したAssignmentオブジェクト領域は削除する(古い情報を持ち続けないため)→課題IDと課題名の領域は他サーブレットで使うため新領域を作成して渡す
     sessionAssignmentInfo.removeAttribute("assignment");
     // assignment_create_complete.jspへ転送
     request.getRequestDispatcher("/WEB-INF/assignment_create_complete.jsp").forward(request, response);
