@@ -14,7 +14,7 @@
 
 <!-- PDF作成時はAssignmentPdfのURLに遷移する -->
 <form action="<c:url value='/AssignmentPdf' />" method="get">
-  <input type="hidden" name="assignmentId" value="<c:out value='${assignmentId}' />"> 
+  <input type="hidden" name="assignment_id" value="<c:out value='${assignmentId}' />"> 
   <button type="submit">PDFをダウンロード</button>
 </form>
 

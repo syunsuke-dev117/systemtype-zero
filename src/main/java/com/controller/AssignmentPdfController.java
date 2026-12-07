@@ -13,9 +13,19 @@ import com.model.AccountLogin.LoginUser;
 @WebServlet ("/AssignmentPdf")
 public class AssignmentPdfController extends HttpServlet{
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException , IOException {
-
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException , IOException, NumberFormatException {
         response.setContentType("text/html; charset=UTF-8");
+
+        int assignmentId;
+        try{
+            // hiddenの値を取得
+            assignmentId = Integer.parseInt(request.getParameter("assignment_id"));
+        }catch(NumberFormatException e){
+            e.getStackTrace();
+            // 不正なリクエスト：400エラー
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+        }
+
         
         HttpSession session = request.getSession(false);
         // セッションがない(ログインせずに他の第三者が開いた場合) loginUserがnullの場合
@@ -30,6 +40,8 @@ public class AssignmentPdfController extends HttpServlet{
             response.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         }
+
+
 
         // TODO: LogicとDAO作成
 
