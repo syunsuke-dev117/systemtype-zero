@@ -12,8 +12,8 @@ import java.util.List;
 
 import com.service.AccountLogin.LoginUser;
 import com.service.Assignment.Assignment;
-import com.service.AssignmentPreview.AssignmentPreview;
 import com.service.AssignmentPreview.AssignmentPreviewService;
+import com.service.AssignmentQuestion.AssignmentQuestion;
 
 @WebServlet("/AssignmentPreview")
 public class AssignmentPreviewController extends HttpServlet {
@@ -45,7 +45,7 @@ public class AssignmentPreviewController extends HttpServlet {
 
     // 課題IDを活用して、LogicとDAOを通して課題問題を表示させる
     try{
-      List<AssignmentPreview> listAssignmentPreview = new AssignmentPreviewService().findAssignmentPreview(assignment.getAssignmentId());
+      List<AssignmentQuestion> listAssignmentPreview = new AssignmentPreviewService().findAssignmentPreview(assignment.getAssignmentId());
       request.setAttribute("listAssignmentPreview", listAssignmentPreview);
     }catch(SQLException e){
       e.printStackTrace();

@@ -1,6 +1,6 @@
-package com.service.AssignmentPreview;
+package com.service.AssignmentQuestion;
 
-public class AssignmentPreview {
+public class AssignmentQuestion {
 
     private int questionNumber;
     private String questionBody;
@@ -10,8 +10,8 @@ public class AssignmentPreview {
     private String choiceC;
     private String choiceD;
 
-    // プレビュー用の問題文や選択肢などの情報を保持するクラス
-    public AssignmentPreview(int questionNumber, String questionBody, String questionCode, 
+    // プレビュー・PDF用の問題文や選択肢などの情報を保持するクラス
+    public AssignmentQuestion(int questionNumber, String questionBody, String questionCode, 
                     String choiceA, String choiceB, String choiceC, String choiceD){
         this.questionNumber    = questionNumber;
         this.questionBody      = questionBody;

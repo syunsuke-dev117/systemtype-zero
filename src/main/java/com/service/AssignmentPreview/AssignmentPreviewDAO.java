@@ -7,6 +7,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.service.AssignmentQuestion.AssignmentQuestion;
+
 public class AssignmentPreviewDAO {
     // DB接続時に必要なConnectionを宣言
     private Connection cn;
@@ -16,7 +18,7 @@ public class AssignmentPreviewDAO {
     }
 
     // 講師が選んだ問題から課題とリンクさせて抽出する
-    public List<AssignmentPreview> findAssignmentPreview(int assignmentId) throws SQLException{
+    public List<AssignmentQuestion> findAssignmentPreview(int assignmentId) throws SQLException{
 
         String sql = "SELECT aq.question_number, q.question_body, q.question_code, q.choice_a, q.choice_b, q.choice_c, q.choice_d " 
                     +"FROM assignment_questions AS aq "
@@ -24,7 +26,7 @@ public class AssignmentPreviewDAO {
                     +"WHERE aq.assignment_id = ? "
                     +"ORDER BY aq.question_number";
 
-        List<AssignmentPreview> listAssignmentPreview = new ArrayList<>();
+        List<AssignmentQuestion> listAssignmentPreview = new ArrayList<>();
         
         /* PreparedStatementの作成
         *  パラメータの設定
@@ -33,9 +35,9 @@ public class AssignmentPreviewDAO {
             stmt.setInt(1, assignmentId);
 
             try (ResultSet res = stmt.executeQuery()){
-                // 問題データがあればlistAssignmentPreviewリストに追加でいれていく
+                // 問題データがあればlistAssignmentQuestionリストに追加でいれていく
                 while(res.next()){
-                    AssignmentPreview ap = new AssignmentPreview(
+                    AssignmentQuestion ap = new AssignmentQuestion(
                         res.getInt("question_number"),
                         res.getString("question_body"),
                         res.getString("question_code"),

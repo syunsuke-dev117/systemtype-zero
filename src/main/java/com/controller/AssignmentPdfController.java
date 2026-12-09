@@ -9,13 +9,12 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Base64;
 
 import com.service.AccountLogin.LoginUser;
 import com.service.AssignmentPdf.AssignmentPdfService;
-import com.service.AssignmentPreview.AssignmentPreview;
 import com.service.AssignmentPreview.AssignmentPreviewService;
-
-import java.util.Base64;
+import com.service.AssignmentQuestion.AssignmentQuestion;
 
 @WebServlet ("/AssignmentPdf")
 public class AssignmentPdfController extends HttpServlet{
@@ -43,7 +42,7 @@ public class AssignmentPdfController extends HttpServlet{
             }
 
              // 既存のLogic, DAOから課題ごとの問題を抽出する
-            List<AssignmentPreview> listAssignment = new AssignmentPreviewService().findAssignmentPreview(assignmentId);
+            List<AssignmentQuestion> listAssignment = new AssignmentPreviewService().findAssignmentPreview(assignmentId);
             // 課題ごとの問題をPDF化する
             byte[] assignmentPdf = new AssignmentPdfService().assignmentPdf(listAssignment);
             
@@ -66,7 +65,6 @@ public class AssignmentPdfController extends HttpServlet{
         
         // pdf_screenへ転送
         request.getRequestDispatcher("/WEB-INF/pdf_screen.jsp").forward(request, response);
-         
-
+        
     }
 }

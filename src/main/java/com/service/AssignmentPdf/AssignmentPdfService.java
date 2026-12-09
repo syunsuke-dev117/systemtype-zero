@@ -12,13 +12,13 @@ import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.font.PDFont;
 import org.apache.pdfbox.pdmodel.font.PDType0Font;
 
-import com.service.AssignmentPreview.AssignmentPreview;
+import com.service.AssignmentQuestion.AssignmentQuestion;
 
 public class AssignmentPdfService {
     // PDF化
     // 現状戻り値はbyte[]だがbase64ライブラリを活用してバイトから文字列に変換させる専用のprivateなメソッドを作成する予定
     // 上記実装理由：ここのクラスしか使わなそうだし。
-    public byte[] assignmentPdf(List<AssignmentPreview> listAssignment) throws IOException{
+    public byte[] assignmentPdf(List<AssignmentQuestion> listAssignmentQuestion) throws IOException{
 
         // PDDocumentを用意
         try(PDDocument doc = new PDDocument();
@@ -54,7 +54,7 @@ public class AssignmentPdfService {
                 // cs.newLineAtOffset(0, -20);
                 cs.newLineAtOffset(0, -30);
                 // 1問ずつpdfページに記載する
-                for(AssignmentPreview ap : listAssignment){
+                for(AssignmentQuestion ap : listAssignmentQuestion){
                     // 問題文
                     cs.showText("第"+ ap.getQuestionNumber() +"問 "+ ap.getQuestionBody());
                     cs.newLineAtOffset(0, -25);
