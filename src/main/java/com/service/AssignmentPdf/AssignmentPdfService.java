@@ -134,17 +134,17 @@ public class AssignmentPdfService {
 
                 // 記載を終える
                 cs.endText();
+                
             }finally{
                 cs.close();
             }
-
             // 保存してバイト配列で返す
             doc.save(out);
-            doc.close();
-
             pdfStr = byteToString(out.toByteArray());
             return pdfStr;
 
+        }finally{
+            doc.close();
         }
     }
 
@@ -184,7 +184,8 @@ public class AssignmentPdfService {
         cs = new PDPageContentStream(doc, page);
         cs.beginText();
         cs.setFont(font, MAIN_FONTSIZE);
-        cs.newLineAtOffset(MARGIN, INITIAL_HEIGHT);
+        // ずらしバグ防ぎとしてnowIndentを付け加えておく
+        cs.newLineAtOffset(MARGIN + nowIndent, INITIAL_HEIGHT);
     }
 
     // インデント調整(主に選択肢を描画するさいに使用する)
