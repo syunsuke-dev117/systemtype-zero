@@ -53,8 +53,6 @@ public class AssignmentPdfService {
                 // yは変わる
                 // cs.newLineAtOffset(0, -20);
                 cs.newLineAtOffset(0, -30);
-
-                System.out.println(listAssignment.size());
                 // 1問ずつpdfページに記載する
                 for(AssignmentPreview ap : listAssignment){
                     // 問題文
