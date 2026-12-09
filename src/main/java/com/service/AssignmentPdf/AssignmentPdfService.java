@@ -64,9 +64,12 @@ public class AssignmentPdfService {
             // ページを作成
             PDPage page = new PDPage(PDRectangle.A4);
             doc.addPage(page);
+            // 今の高さは初期の高さと同じにしておく
+            nowHeight = INITIAL_HEIGHT;
 
             // ページに記載する前の準備
-            try(PDPageContentStream cs = new PDPageContentStream(doc, page)){
+            cs = new PDPageContentStream(doc, page);
+            try{
                 // ページに記載する
                 cs.beginText();
 
@@ -79,43 +82,46 @@ public class AssignmentPdfService {
 
                 // 本文
                 cs.setFont(font, MAIN_FONTSIZE);
-                // 前回の場所が軸となっている
-                // これだとタイトルから-20下にずらしたということになる
-                // cs.newLineAtOffset(0, -20);
-                cs.newLineAtOffset(0, -LINE_HEIGHT - 10);
+                // 本文と問題文との行間は30ほど
+                pageBreak(-LINE_HEIGHT - 10);
+                
+
                 // 1問ずつpdfページに記載する
                 for(AssignmentQuestion ap : listAssignmentQuestion){
                     // 問題文
                     cs.showText("第"+ ap.getQuestionNumber() +"問 "+ ap.getQuestionBody());
-                    cs.newLineAtOffset(0, -LINE_HEIGHT - 5);
+                    // 問題文とコードとの行間は25ほど
+                    pageBreak(-LINE_HEIGHT - 5);
                     
                     // コードはある場合はページに記載する
                     if(ap.getQuestionCode() != null && !ap.getQuestionCode().isBlank()){
                         // 改行ごとに分割させて表示させる \Rの正規表現で「どの種類の改行でも」という意味
                         for(String code : ap.getQuestionCode().split("\\R")){
                             cs.showText(" "+ code);
-                            cs.newLineAtOffset(0, -LINE_HEIGHT);
+                            // コード同士の行間は20ほど
+                            pageBreak(-LINE_HEIGHT);
                         }
                     }
 
                     // コードと選択肢の間の余白と選択肢を右に少しだけずらす(見栄えが悪いので...)
-                    cs.newLineAtOffset(LINE_WIDTH, -LINE_HEIGHT + 10);
+                    cs.newLineAtOffset(LINE_WIDTH, 0);
+                    pageBreak(-LINE_HEIGHT + 10);
 
                     /*
                         横表示も考えたが、選択肢の文字が長い場合は他の選択肢の文字と被る可能性があるため縦表示とする
                     */
                     // 各選択肢
                     cs.showText("A. "+ ap.getChoiceA());
-                    cs.newLineAtOffset(0, -LINE_HEIGHT);
+                    pageBreak(-LINE_HEIGHT);
 
                     cs.showText("B. "+ ap.getChoiceB());
-                    cs.newLineAtOffset(0, -LINE_HEIGHT);
+                    pageBreak(-LINE_HEIGHT);
 
                     cs.showText("C. "+ ap.getChoiceC());
-                    cs.newLineAtOffset(0, -LINE_HEIGHT);
+                    pageBreak(-LINE_HEIGHT);
 
                     cs.showText("D. "+ ap.getChoiceD());
-                    cs.newLineAtOffset(0, -LINE_HEIGHT);
+                    pageBreak(-LINE_HEIGHT);
 
                     // 次の問題文から右にずれると困るので、-15をしてプラスマイナス0にする
                     cs.newLineAtOffset(-LINE_WIDTH, -0);
@@ -124,10 +130,13 @@ public class AssignmentPdfService {
 
                 // 記載を終える
                 cs.endText();
+            }finally{
+                cs.close();
             }
 
             // 保存してバイト配列で返す
             doc.save(out);
+            doc.close();
 
             pdfStr = byteToString(out.toByteArray());
             return pdfStr;
@@ -140,6 +149,38 @@ public class AssignmentPdfService {
         try(InputStream in = getClass().getResourceAsStream("/font/ipaexm.ttf")){
             font = PDType0Font.load(doc, in);
         }
+    }
+
+    // 改ページ
+    private void pageBreak(int lineHeight) throws IOException {
+        // 「今の高さ」が余白50よりも小さい場合は行を移動せずに新しいページをつくる
+        if (nowHeight + lineHeight < MARGIN){
+            // 新しいページを作成
+            newPage();
+            return;
+        }
+        // そうでないなら行を下に移動させる
+        cs.newLineAtOffset(0, lineHeight);
+        nowHeight += lineHeight;
+
+    }
+
+    // 改ページしたときの新しいページ
+    private void newPage() throws IOException{
+        cs.endText();
+        cs.close();
+
+        // 新しいページに書き込みをする
+        PDPage page = new PDPage(PDRectangle.A4);
+        // ページ追加
+        doc.addPage(page);
+        // 今の高さは初期の高さと同じにしておく
+        nowHeight = INITIAL_HEIGHT;
+
+        cs = new PDPageContentStream(doc, page);
+        cs.beginText();
+        cs.setFont(font, MAIN_FONTSIZE);
+        cs.newLineAtOffset(MARGIN, INITIAL_HEIGHT);
     }
 
     // byte[]のままはjspに書けないため、文字列に変換する必要がある
