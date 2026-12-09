@@ -3,6 +3,7 @@ package com.service.AssignmentPdf;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Base64;
 import java.util.List;
 
 import org.apache.pdfbox.pdmodel.PDDocument;
@@ -15,10 +16,10 @@ import org.apache.pdfbox.pdmodel.font.PDType0Font;
 import com.service.AssignmentQuestion.AssignmentQuestion;
 
 public class AssignmentPdfService {
-    // PDF化
-    // 現状戻り値はbyte[]だがbase64ライブラリを活用してバイトから文字列に変換させる専用のprivateなメソッドを作成する予定
-    // 上記実装理由：ここのクラスしか使わなそうだし。
-    public byte[] assignmentPdf(List<AssignmentQuestion> listAssignmentQuestion) throws IOException{
+    private String pdfStr;
+
+    // 課題問題のリストをPDFBoxを活用してバイト配列にしていく、その後バイト配列を文字列にしてから返す
+    public String assignmentPdf(List<AssignmentQuestion> listAssignmentQuestion) throws IOException{
 
         // PDDocumentを用意
         try(PDDocument doc = new PDDocument();
@@ -98,10 +99,18 @@ public class AssignmentPdfService {
 
             // 保存してバイト配列で返す
             doc.save(out);
-            return out.toByteArray();
+
+            pdfStr = byteToString(out.toByteArray());
+            return pdfStr;
 
         }
+    }
 
+    // byte[]のままはjspに書けないため、文字列に変換する必要がある
+    // base64ライブラリを活用してバイトから文字列に変換させる
+    private String byteToString(byte[] assignmentPdf){
+        pdfStr = Base64.getEncoder().encodeToString(assignmentPdf);
+        return pdfStr;
     }
 
 }

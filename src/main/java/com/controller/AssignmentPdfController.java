@@ -44,11 +44,7 @@ public class AssignmentPdfController extends HttpServlet{
              // 既存のLogic, DAOから課題ごとの問題を抽出する
             List<AssignmentQuestion> listAssignment = new AssignmentPreviewService().findAssignmentPreview(assignmentId);
             // 課題ごとの問題をPDF化する
-            byte[] assignmentPdf = new AssignmentPdfService().assignmentPdf(listAssignment);
-            
-            // byte[]のままはjspに書けないため、文字列に変換する必要がある
-            // Base64ライブラリを活用する
-            String pdfStr = Base64.getEncoder().encodeToString(assignmentPdf);
+            String pdfStr = new AssignmentPdfService().assignmentPdf(listAssignment);
             request.setAttribute("pdf_str", pdfStr);
 
         }catch(NumberFormatException e){
