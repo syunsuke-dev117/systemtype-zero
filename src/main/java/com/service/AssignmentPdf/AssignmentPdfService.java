@@ -36,6 +36,8 @@ public class AssignmentPdfService {
     private PDPageContentStream cs;
     // 今の高さ 
     private int nowHeight;
+    // 今のインデント
+    private int nowIndent;
     // PDF文字列を格納する
     private String pdfStr;
 
@@ -66,6 +68,8 @@ public class AssignmentPdfService {
             doc.addPage(page);
             // 今の高さは初期の高さと同じにしておく
             nowHeight = INITIAL_HEIGHT;
+            // 今のインデントは0 (初期の幅50ではなく、あくまで選択肢を描画するさいに15インデントをずらすので、その時に使用する)
+            nowIndent = 0;
 
             // ページに記載する前の準備
             cs = new PDPageContentStream(doc, page);
@@ -104,7 +108,7 @@ public class AssignmentPdfService {
                     }
 
                     // コードと選択肢の間の余白と選択肢を右に少しだけずらす(見栄えが悪いので...)
-                    cs.newLineAtOffset(LINE_WIDTH, 0);
+                    setIndent(LINE_WIDTH);
                     pageBreak(-LINE_HEIGHT + 10);
 
                     /*
@@ -124,7 +128,7 @@ public class AssignmentPdfService {
                     pageBreak(-LINE_HEIGHT);
 
                     // 次の問題文から右にずれると困るので、-15をしてプラスマイナス0にする
-                    cs.newLineAtOffset(-LINE_WIDTH, -0);
+                    setIndent(0);
 
                 }
 
@@ -181,6 +185,13 @@ public class AssignmentPdfService {
         cs.beginText();
         cs.setFont(font, MAIN_FONTSIZE);
         cs.newLineAtOffset(MARGIN, INITIAL_HEIGHT);
+    }
+
+    // インデント調整(主に選択肢を描画するさいに使用する)
+    // 今のインデント幅の「差」だけずらす
+    private void setIndent(int indent) throws IOException{
+        cs.newLineAtOffset(indent - nowIndent, 0);
+        nowIndent = indent;
     }
 
     // byte[]のままはjspに書けないため、文字列に変換する必要がある
