@@ -45,7 +45,8 @@ public class AssignmentPreviewController extends HttpServlet {
 
     // 課題IDを活用して、LogicとDAOを通して課題問題を表示させる
     try{
-      loadListAssignmentPreview(request, assignment.getAssignmentId());
+      List<AssignmentPreview> listAssignmentPreview = new AssignmentPreviewService().findAssignmentPreview(assignment.getAssignmentId());
+      request.setAttribute("listAssignmentPreview", listAssignmentPreview);
     }catch(SQLException e){
       e.printStackTrace();
       response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
@@ -65,10 +66,4 @@ public class AssignmentPreviewController extends HttpServlet {
 
   }
 
-  // AssignmentPdfControllerでも同じ処理が入っている→クラス化した方が良さそう
-  private void loadListAssignmentPreview(HttpServletRequest request, int assignmentId) throws SQLException {
-    // プレビュー用のデータリストを取ってくる
-    List<AssignmentPreview> listAssignmentPreview = new AssignmentPreviewService().findAssignmentPreview(assignmentId);
-    request.setAttribute("listAssignmentPreview", listAssignmentPreview);
-  }
 }

@@ -42,9 +42,8 @@ public class AssignmentPdfController extends HttpServlet{
                 return;
             }
 
-             // 1. 既存のLogic, DAOから課題ごとの問題を抽出する
-            List<AssignmentPreview> listAssignment = loadListAssignmentPreview(assignmentId);
-
+             // 既存のLogic, DAOから課題ごとの問題を抽出する
+            List<AssignmentPreview> listAssignment = new AssignmentPreviewService().findAssignmentPreview(assignmentId);
             // 課題ごとの問題をPDF化する
             byte[] assignmentPdf = new AssignmentPdfService().assignmentPdf(listAssignment);
             
@@ -69,12 +68,5 @@ public class AssignmentPdfController extends HttpServlet{
         request.getRequestDispatcher("/WEB-INF/pdf_screen.jsp").forward(request, response);
          
 
-    }
-
-    // 戻り型は違えど、ほぼ同じ処理がAssignmentPreviewControllerにある。共通しているため別途クラスを作成してから呼び出す方が良い。名前もふさわしいものに変える。
-    private List<AssignmentPreview> loadListAssignmentPreview(int assignmentId) throws SQLException {
-        // データリストを取ってくる
-        List<AssignmentPreview> listAssignmentPreview = new AssignmentPreviewService().findAssignmentPreview(assignmentId);
-        return listAssignmentPreview;
     }
 }
