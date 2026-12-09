@@ -24,11 +24,19 @@ public class AssignmentPdfService {
     private static final int MARGIN      = 50;
     // 行の初期位置パラメータ 
     // 792なら、842 - 792 = 50 (上の余白が50になる計算)
-    private static final int TOP_HEIGHT  = 792;
+    private static final int INITIAL_HEIGHT  = 792;
     // 行の幅を変えるパラメータ (平均的に15ずらしにしておく)
     private static final int LINE_WIDTH  = 15;
     // 行の高さを変えるパラメータ (平均的に20ずらしにしておく)
     private static final int LINE_HEIGHT = 20;
+
+    // PDF関連の機能を持つオブジェクト 
+    private PDDocument doc;
+    private PDFont font;
+    private PDPageContentStream cs;
+    // 今の高さ 
+    private int nowHeight;
+    // PDF文字列を格納する
     private String pdfStr;
 
     // 課題問題のリストをPDFBoxを活用してバイト配列にしていく、その後バイト配列を文字列にしてから返す
@@ -47,15 +55,11 @@ public class AssignmentPdfService {
 
     public String assignmentPdf(List<AssignmentQuestion> listAssignmentQuestion) throws IOException{
 
-        // PDDocumentを用意
-        try(PDDocument doc = new PDDocument();
-            ByteArrayOutputStream out = new ByteArrayOutputStream()){
+        doc = new PDDocument();
+        try(ByteArrayOutputStream out = new ByteArrayOutputStream()){
              
             // フォント登録
-            PDFont font;
-            try(InputStream in = getClass().getResourceAsStream("/font/ipaexm.ttf")){
-                font = PDType0Font.load(doc, in);
-            }
+            fontRegistration(doc);
 
             // ページを作成
             PDPage page = new PDPage(PDRectangle.A4);
@@ -69,7 +73,7 @@ public class AssignmentPdfService {
                 // タイトル
                 cs.setFont(font, TITLE_FONTSIZE);
                 // 位置(左から〇〇, 下から〇〇) 文字の初期位置
-                cs.newLineAtOffset(MARGIN,TOP_HEIGHT);
+                cs.newLineAtOffset(MARGIN, INITIAL_HEIGHT);
                 // 文字
                 cs.showText("課題(´・ω・｀)");
 
@@ -128,6 +132,13 @@ public class AssignmentPdfService {
             pdfStr = byteToString(out.toByteArray());
             return pdfStr;
 
+        }
+    }
+
+    // フォント登録
+    private void fontRegistration(PDDocument doc) throws IOException {
+        try(InputStream in = getClass().getResourceAsStream("/font/ipaexm.ttf")){
+            font = PDType0Font.load(doc, in);
         }
     }
 
