@@ -17,19 +17,18 @@ import com.service.AssignmentQuestion.AssignmentQuestion;
 
 public class AssignmentPdfService {
     // タイトルフォントサイズ
-    private final int TITLE_FONTSIZE = 20;
+    private static final int TITLE_FONTSIZE = 20;
     // 本文フォントサイズ
-    private final int MAIN_FONTSIZE = 12;
-
+    private static final int MAIN_FONTSIZE = 12;
     // 外側の余白パラメータ
-    private final int MARGIN      = 50;
+    private static final int MARGIN      = 50;
     // 行の初期位置パラメータ 
     // 792なら、842 - 792 = 50 (上の余白が50になる計算)
-    private final int TOP_HEIGHT  = 792;
+    private static final int TOP_HEIGHT  = 792;
     // 行の幅を変えるパラメータ (平均的に15ずらしにしておく)
-    private final int LINE_WIDTH  = 15;
+    private static final int LINE_WIDTH  = 15;
     // 行の高さを変えるパラメータ (平均的に20ずらしにしておく)
-    private final int LINE_HEIGHT = 20;
+    private static final int LINE_HEIGHT = 20;
     private String pdfStr;
 
     // 課題問題のリストをPDFBoxを活用してバイト配列にしていく、その後バイト配列を文字列にしてから返す
