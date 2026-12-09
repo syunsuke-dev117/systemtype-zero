@@ -10,14 +10,14 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
-import com.model.AccountLogin.LoginUser;
-import com.model.Assignment.AssignmentLogic;
-import com.model.Assignment.Assignment;
-import com.model.Category.Category;
-import com.model.Category.CategoryLogic;
-import com.model.Genre.Genre;
-import com.model.Genre.GenreLogic;
 import com.google.gson.Gson;
+import com.service.AccountLogin.LoginUser;
+import com.service.Assignment.Assignment;
+import com.service.Assignment.AssignmentService;
+import com.service.Category.Category;
+import com.service.Category.CategoryService;
+import com.service.Genre.Genre;
+import com.service.Genre.GenreService;
 
 @WebServlet("/AssignmentCreate")
 public class AssignmentCreateController extends HttpServlet {
@@ -145,7 +145,7 @@ public class AssignmentCreateController extends HttpServlet {
 
         try{
           // 課題を保存する
-          Assignment assignment = new AssignmentLogic().saveAssignment(assignmentTitle, loginUser.getLoginId(), checkQuestionNumberId);
+          Assignment assignment = new AssignmentService().saveAssignment(assignmentTitle, loginUser.getLoginId(), checkQuestionNumberId);
 
           // 新しくもうひとつ課題ID用のセッション:sessionAssignmentInfoと
           // 使いまわしのログイン情報のセッション:sessionLoginInfoを活用する
@@ -182,8 +182,8 @@ public class AssignmentCreateController extends HttpServlet {
   // カテゴリー/ジャンルリストを取得して、JSON渡しする共通の箇所がおおいので専用のprivateなメソッドを作成
   private void setJsonCategoryGenreData(HttpServletRequest request) throws SQLException{
     // カテゴリーとジャンルのオブジェクトデータを取得する
-    List<Category> listCategories = new CategoryLogic().findCategory();
-    List<Genre>    listGenres     = new GenreLogic().findGenre();  
+    List<Category> listCategories = new CategoryService().findCategory();
+    List<Genre>    listGenres     = new GenreService().findGenre();  
 
     // google api のGSONを使ってJSONに変換する
     Gson gson   = new Gson();

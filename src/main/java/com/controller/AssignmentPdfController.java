@@ -11,10 +11,10 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Base64;
 
-import com.model.AccountLogin.LoginUser;
-import com.model.AssignmentPdf.AssignmentPdfLogic;
-import com.model.AssignmentPreview.AssignmentPreview;
-import com.model.AssignmentPreview.AssignmentPreviewLogic;
+import com.service.AccountLogin.LoginUser;
+import com.service.AssignmentPdf.AssignmentPdfService;
+import com.service.AssignmentPreview.AssignmentPreviewService;
+import com.service.AssignmentQuestion.AssignmentQuestion;
 
 @WebServlet ("/AssignmentPdf")
 public class AssignmentPdfController extends HttpServlet{
@@ -41,15 +41,10 @@ public class AssignmentPdfController extends HttpServlet{
                 return;
             }
 
-             // 1. 既存のLogic, DAOから課題ごとの問題を抽出する
-            List<AssignmentPreview> listAssignment = loadListAssignmentPreview(assignmentId);
-
+             // 既存のLogic, DAOから課題ごとの問題を抽出する
+            List<AssignmentQuestion> listAssignment = new AssignmentPreviewService().findAssignmentPreview(assignmentId);
             // 課題ごとの問題をPDF化する
-            byte[] assignmentPdf = new AssignmentPdfLogic().assignmentPdf(listAssignment);
-            
-            // byte[]のままはjspに書けないため、文字列に変換する必要がある
-            // Base64ライブラリを活用する
-            String pdfStr = Base64.getEncoder().encodeToString(assignmentPdf);
+            String pdfStr = new AssignmentPdfService().assignmentPdf(listAssignment);
             request.setAttribute("pdf_str", pdfStr);
 
         }catch(NumberFormatException e){
@@ -66,14 +61,6 @@ public class AssignmentPdfController extends HttpServlet{
         
         // pdf_screenへ転送
         request.getRequestDispatcher("/WEB-INF/pdf_screen.jsp").forward(request, response);
-         
-
-    }
-
-    // 戻り型は違えど、ほぼ同じ処理がAssignmentPreviewControllerにある。共通しているため別途クラスを作成してから呼び出す方が良い。名前もふさわしいものに変える。
-    private List<AssignmentPreview> loadListAssignmentPreview(int assignmentId) throws SQLException {
-        // データリストを取ってくる
-        List<AssignmentPreview> listAssignmentPreview = new AssignmentPreviewLogic().findAssignmentPreview(assignmentId);
-        return listAssignmentPreview;
+        
     }
 }

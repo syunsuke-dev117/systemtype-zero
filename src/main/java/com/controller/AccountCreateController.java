@@ -10,9 +10,9 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.sql.SQLException;
 
-import com.model.AccountCreate.CommonAccountCreateLogic;
-import com.model.AccountCreate.InstructorCreateLogic;
-import com.model.AccountCreate.TraineeCreateLogic;
+import com.service.AccountCreate.CommonAccountCreateService;
+import com.service.AccountCreate.InstructorCreateService;
+import com.service.AccountCreate.TraineeCreateService;
 
 @WebServlet("/AccountCreate")
 public class AccountCreateController extends HttpServlet {
@@ -28,7 +28,7 @@ public class AccountCreateController extends HttpServlet {
   protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException , IOException {
     request.setCharacterEncoding("UTF-8");
     // 共通クラスのオブジェ生成
-    CommonAccountCreateLogic cl = new CommonAccountCreateLogic();
+    CommonAccountCreateService cl = new CommonAccountCreateService();
 
     // ブラウザからのユーザ識別値・名前・パスワード/確認用パスワードを取得する
     String user          = request.getParameter("user");
@@ -60,7 +60,7 @@ public class AccountCreateController extends HttpServlet {
       // 一致ならここにくる
       // パスワードをハッシュ化させて、DBに保存する。返り値は識別ID
       try{
-          int accountId = new InstructorCreateLogic().registerAccount(account_name, accountPw);
+          int accountId = new InstructorCreateService().registerAccount(account_name, accountPw);
 
           if(accountId != -1){
             // 作成したIDの情報をセッションに保存する
@@ -108,7 +108,7 @@ public class AccountCreateController extends HttpServlet {
       // 一致ならここにくる
       // パスワードをハッシュ化させて、DBに保存する。返り値は識別ID
       try{
-          int accountId = new TraineeCreateLogic().registerAccount(account_name, accountPw);
+          int accountId = new TraineeCreateService().registerAccount(account_name, accountPw);
 
           if(accountId != -1){
             // 作成したIDの情報をセッションに保存する

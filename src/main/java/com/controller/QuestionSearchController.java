@@ -9,9 +9,9 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
-import com.model.Question.Question;
-import com.model.Question.QuestionLogic;
 import com.google.gson.Gson;
+import com.service.Question.Question;
+import com.service.Question.QuestionService;
 
 @WebServlet("/QuestionSearch")
 public class QuestionSearchController extends HttpServlet{
@@ -29,7 +29,7 @@ public class QuestionSearchController extends HttpServlet{
       }
 
       // 対象ジャンルに対しての問題集を取得する
-      List<Question> listQuestoins = new QuestionLogic().findQuestionGenre(genreId);
+      List<Question> listQuestoins = new QuestionService().findQuestionGenre(genreId);
       // JSONにしてjavascriptに返す
       String json = new Gson().toJson(listQuestoins);
       // UTF-8

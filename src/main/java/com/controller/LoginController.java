@@ -9,9 +9,9 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.sql.SQLException;
 
-import com.model.AccountLogin.InstructorLoginLogic;
-import com.model.AccountLogin.TraineeLoginLogic;
-import com.model.AccountLogin.LoginUser;
+import com.service.AccountLogin.InstructorLoginService;
+import com.service.AccountLogin.LoginUser;
+import com.service.AccountLogin.TraineeLoginService;
 
 @WebServlet("/Login")
 public class LoginController extends HttpServlet {
@@ -40,7 +40,7 @@ public class LoginController extends HttpServlet {
           try{
 
             // ログイン判定→OKなら値がLoginUserに格納、なければnull
-            LoginUser loginUser = new InstructorLoginLogic().isLogin(loginId, loginPw);
+            LoginUser loginUser = new InstructorLoginService().isLogin(loginId, loginPw);
 
             if(loginUser != null){
               // セッションを取り出す（なければ作る）
@@ -68,7 +68,7 @@ public class LoginController extends HttpServlet {
         try{
 
           // ログイン判定→OKなら値がLoginUserに格納、なければnull
-          LoginUser loginUser = new TraineeLoginLogic().isLogin(loginId, loginPw);
+          LoginUser loginUser = new TraineeLoginService().isLogin(loginId, loginPw);
 
           if(loginUser != null){
             // セッションを取り出す（なければ作る）
