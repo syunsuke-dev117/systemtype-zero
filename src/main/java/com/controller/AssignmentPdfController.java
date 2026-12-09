@@ -9,7 +9,6 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
-import java.util.Base64;
 
 import com.service.AccountLogin.LoginUser;
 import com.service.AssignmentPdf.AssignmentPdfService;
