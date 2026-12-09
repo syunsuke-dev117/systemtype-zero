@@ -82,7 +82,7 @@ public class AssignmentPdfService {
                 // 位置(左から〇〇, 下から〇〇) 文字の初期位置
                 cs.newLineAtOffset(MARGIN, INITIAL_HEIGHT);
                 // 文字
-                cs.showText("課題(´・ω・｀)");
+                showWrappedText("課題(´・ω・｀)", TITLE_FONTSIZE);
 
                 // 本文
                 cs.setFont(font, MAIN_FONTSIZE);
@@ -93,7 +93,7 @@ public class AssignmentPdfService {
                 // 1問ずつpdfページに記載する
                 for(AssignmentQuestion ap : listAssignmentQuestion){
                     // 問題文
-                    cs.showText("第"+ ap.getQuestionNumber() +"問 "+ ap.getQuestionBody());
+                    showWrappedText("第"+ ap.getQuestionNumber() +"問 "+ ap.getQuestionBody(), MAIN_FONTSIZE);
                     // 問題文とコードとの行間は25ほど
                     pageBreak(-LINE_HEIGHT - 5);
                     
@@ -101,7 +101,7 @@ public class AssignmentPdfService {
                     if(ap.getQuestionCode() != null && !ap.getQuestionCode().isBlank()){
                         // 改行ごとに分割させて表示させる \Rの正規表現で「どの種類の改行でも」という意味
                         for(String code : ap.getQuestionCode().split("\\R")){
-                            cs.showText(" "+ code);
+                            showWrappedText(" "+ code, MAIN_FONTSIZE);
                             // コード同士の行間は20ほど
                             pageBreak(-LINE_HEIGHT);
                         }
@@ -115,16 +115,16 @@ public class AssignmentPdfService {
                         横表示も考えたが、選択肢の文字が長い場合は他の選択肢の文字と被る可能性があるため縦表示とする
                     */
                     // 各選択肢
-                    cs.showText("A. "+ ap.getChoiceA());
+                    showWrappedText("A. "+ ap.getChoiceA(), MAIN_FONTSIZE);
                     pageBreak(-LINE_HEIGHT);
 
-                    cs.showText("B. "+ ap.getChoiceB());
+                    showWrappedText("B. "+ ap.getChoiceB(), MAIN_FONTSIZE);
                     pageBreak(-LINE_HEIGHT);
 
-                    cs.showText("C. "+ ap.getChoiceC());
+                    showWrappedText("C. "+ ap.getChoiceC(), MAIN_FONTSIZE);
                     pageBreak(-LINE_HEIGHT);
 
-                    cs.showText("D. "+ ap.getChoiceD());
+                    showWrappedText("D. "+ ap.getChoiceD(), MAIN_FONTSIZE);
                     pageBreak(-LINE_HEIGHT);
 
                     // 次の問題文から右にずれると困るので、-15をしてプラスマイナス0にする
@@ -193,6 +193,45 @@ public class AssignmentPdfService {
     private void setIndent(int indent) throws IOException{
         cs.newLineAtOffset(indent - nowIndent, 0);
         nowIndent = indent;
+    }
+
+    // 1行に書ける横幅を計算
+    // A4 横幅595 (595 - 50(左) - 50(右) - 今のずらし) 
+    private float maxLineWidth(){
+        return PDRectangle.A4.getWidth() - (MARGIN * 2 - nowIndent);
+    }
+
+    // 折り返し
+    // 長文を幅に収まるように適宜区切りながら書けるようにする
+    private void showWrappedText(String wrapText, int fontSize) throws IOException {
+        // 1行分のメモ
+        StringBuilder lineText = new StringBuilder();
+        float lineWidth = 0;
+
+        for(int i = 0; i < wrapText.length(); i++){
+            // 1文字分の幅を取得する
+            char c = wrapText.charAt(i);
+            // getStringWidthは「1000分の1」単位で返すため、/ 1000 をつけないとバグになる
+            // 文字1文字分だと数値1000で返す感じ + fontごとに幅の広さも変わるためサイズも計算に入れる
+            float charWidth = font.getStringWidth(String.valueOf(c))  / 1000 * fontSize;
+
+            // 取得した1文字の幅＋前回取得していた文字の幅が 1行に書ける横幅を超えていたら折り返す
+            if(charWidth + lineWidth > maxLineWidth()){
+                // 文字行を描画
+                cs.showText(lineText.toString());
+                // 下余白50に書きそうなら改ページ、そうでないなら座標を下に移動させるだけ
+                pageBreak(-LINE_HEIGHT);
+                // このままだとオーバーなので行を空にする
+                lineText.setLength(0);
+                lineWidth = 0;
+            }
+            // 描画するメモに1文字追加していく
+            lineText.append(c);
+            // 取得した1文字分の幅数値を lineWidthへ追加していく
+            lineWidth += charWidth;
+        }
+        // 折り返しを満たない最後の行も描画する
+        cs.showText(lineText.toString());
     }
 
     // byte[]のままはjspに書けないため、文字列に変換する必要がある
