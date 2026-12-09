@@ -10,10 +10,10 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
-import com.model.AccountLogin.LoginUser;
-import com.model.Assignment.Assignment;
-import com.model.AssignmentPreview.AssignmentPreview;
-import com.model.AssignmentPreview.AssignmentPreviewLogic;
+import com.service.AccountLogin.LoginUser;
+import com.service.Assignment.Assignment;
+import com.service.AssignmentPreview.AssignmentPreview;
+import com.service.AssignmentPreview.AssignmentPreviewService;
 
 @WebServlet("/AssignmentPreview")
 public class AssignmentPreviewController extends HttpServlet {
@@ -68,7 +68,7 @@ public class AssignmentPreviewController extends HttpServlet {
   // AssignmentPdfControllerでも同じ処理が入っている→クラス化した方が良さそう
   private void loadListAssignmentPreview(HttpServletRequest request, int assignmentId) throws SQLException {
     // プレビュー用のデータリストを取ってくる
-    List<AssignmentPreview> listAssignmentPreview = new AssignmentPreviewLogic().findAssignmentPreview(assignmentId);
+    List<AssignmentPreview> listAssignmentPreview = new AssignmentPreviewService().findAssignmentPreview(assignmentId);
     request.setAttribute("listAssignmentPreview", listAssignmentPreview);
   }
 }

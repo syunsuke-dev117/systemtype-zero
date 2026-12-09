@@ -9,12 +9,13 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
-import java.util.Base64;
 
-import com.model.AccountLogin.LoginUser;
-import com.model.AssignmentPdf.AssignmentPdfLogic;
-import com.model.AssignmentPreview.AssignmentPreview;
-import com.model.AssignmentPreview.AssignmentPreviewLogic;
+import com.service.AccountLogin.LoginUser;
+import com.service.AssignmentPdf.AssignmentPdfService;
+import com.service.AssignmentPreview.AssignmentPreview;
+import com.service.AssignmentPreview.AssignmentPreviewService;
+
+import java.util.Base64;
 
 @WebServlet ("/AssignmentPdf")
 public class AssignmentPdfController extends HttpServlet{
@@ -45,7 +46,7 @@ public class AssignmentPdfController extends HttpServlet{
             List<AssignmentPreview> listAssignment = loadListAssignmentPreview(assignmentId);
 
             // 課題ごとの問題をPDF化する
-            byte[] assignmentPdf = new AssignmentPdfLogic().assignmentPdf(listAssignment);
+            byte[] assignmentPdf = new AssignmentPdfService().assignmentPdf(listAssignment);
             
             // byte[]のままはjspに書けないため、文字列に変換する必要がある
             // Base64ライブラリを活用する
@@ -73,7 +74,7 @@ public class AssignmentPdfController extends HttpServlet{
     // 戻り型は違えど、ほぼ同じ処理がAssignmentPreviewControllerにある。共通しているため別途クラスを作成してから呼び出す方が良い。名前もふさわしいものに変える。
     private List<AssignmentPreview> loadListAssignmentPreview(int assignmentId) throws SQLException {
         // データリストを取ってくる
-        List<AssignmentPreview> listAssignmentPreview = new AssignmentPreviewLogic().findAssignmentPreview(assignmentId);
+        List<AssignmentPreview> listAssignmentPreview = new AssignmentPreviewService().findAssignmentPreview(assignmentId);
         return listAssignmentPreview;
     }
 }
