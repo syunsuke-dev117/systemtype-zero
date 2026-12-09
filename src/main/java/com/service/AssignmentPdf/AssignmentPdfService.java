@@ -61,7 +61,7 @@ public class AssignmentPdfService {
         try(ByteArrayOutputStream out = new ByteArrayOutputStream()){
              
             // フォント登録
-            fontRegistration(doc);
+            fontRegistration();
 
             // ページを作成
             PDPage page = new PDPage(PDRectangle.A4);
@@ -149,7 +149,7 @@ public class AssignmentPdfService {
     }
 
     // フォント登録
-    private void fontRegistration(PDDocument doc) throws IOException {
+    private void fontRegistration() throws IOException {
         try(InputStream in = getClass().getResourceAsStream("/font/ipaexm.ttf")){
             font = PDType0Font.load(doc, in);
         }
