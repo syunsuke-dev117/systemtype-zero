@@ -25,38 +25,21 @@ public class AssignmentCreateController extends HttpServlet {
   protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException , IOException {
 
     response.setContentType("text/html; charset=UTF-8");
-    // セッションを取り出す
-    HttpSession session = request.getSession(false);
-    // セッションがない またloginUserがnullの場合
-    if (session == null || session.getAttribute("loginUser") == null){
-      response.sendRedirect(request.getContextPath() + "/Login");
+    // ログイン・ロールの確認は InstructorFilter が済ませている
+
+    try {
+      // カテゴリー/ジャンルリスト取得してJSON渡し
+      setJsonCategoryGenreData(request);
+    }catch(SQLException e){
+      // SQLエラー関連はログに詳細を記したい
+      e.printStackTrace();
+      // ブラウザ側は500エラーと表示
+      response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
       return;
     }
-    LoginUser loginUser = (LoginUser)session.getAttribute("loginUser");
 
-    // ロールチェック
-    // 講師だけ課題作成ページにアクセスできるようにする
-    if ("instructor".equals(loginUser.getRole())){
-
-      try {
-          // カテゴリー/ジャンルリスト取得してJSON渡し
-          setJsonCategoryGenreData(request);
-        
-      }catch(SQLException e){
-          // SQLエラー関連はログに詳細を記したい
-          e.printStackTrace();
-          // ブラウザ側は500エラーと表示
-          response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-          return;
-      }
-      
-       // assignment_create.jspへ転送
-      request.getRequestDispatcher("/WEB-INF/assignment_create.jsp").forward(request, response);
-      return;
-    
-    }
-    // それ以外はアクセスする権限がないので、403エラー表示
-    response.sendError(HttpServletResponse.SC_FORBIDDEN);
+    // assignment_create.jspへ転送
+    request.getRequestDispatcher("/WEB-INF/assignment_create.jsp").forward(request, response);
   }
 
   @Override 
@@ -129,43 +112,24 @@ public class AssignmentCreateController extends HttpServlet {
       return;
     }
 
-    // セッションを取り出す
-    HttpSession sessionLoginInfo = request.getSession(false);
-    // セッションがない またloginUserがnullの場合
-    if (sessionLoginInfo == null || sessionLoginInfo.getAttribute("loginUser") == null){
-      response.sendRedirect(request.getContextPath() + "/Login");
+    // ログイン・ロールの確認は InstructorFilter が済ませているので、セッションは必ずある
+    HttpSession session = request.getSession(false);
+    LoginUser loginUser = (LoginUser) session.getAttribute("loginUser");
+
+    try{
+      // 課題を保存する
+      Assignment assignment = new AssignmentService().saveAssignment(assignmentTitle, loginUser.getLoginId(), checkQuestionNumberId);
+      // プレビュー画面に渡すため、セッションに課題を保存する
+      session.setAttribute("assignment", assignment);
+      response.sendRedirect(request.getContextPath() + "/AssignmentPreview");
+      return;
+    }catch(SQLException e){
+      // SQLエラー関連はログに詳細を記したい
+      e.printStackTrace();
+      // ブラウザ側は500エラーと表示
+      response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
       return;
     }
-    LoginUser loginUser = (LoginUser)sessionLoginInfo.getAttribute("loginUser");
-    
-    // ロールチェック
-    // 講師以外は課題を保存する権限がないので、ここで弾く
-    if("instructor".equals(loginUser.getRole())){
-        // Ex. Logicクラスでnullチェックなどを設ける
-
-        try{
-          // 課題を保存する
-          Assignment assignment = new AssignmentService().saveAssignment(assignmentTitle, loginUser.getLoginId(), checkQuestionNumberId);
-
-          // 新しくもうひとつ課題ID用のセッション:sessionAssignmentInfoと
-          // 使いまわしのログイン情報のセッション:sessionLoginInfoを活用する
-          sessionLoginInfo.setAttribute("loginUser", loginUser);
-
-          HttpSession sessionAssignmentInfo = request.getSession(false);
-          sessionAssignmentInfo.setAttribute("assignment", assignment);
-          response.sendRedirect(request.getContextPath() + "/AssignmentPreview");
-          return;
-        }catch(SQLException e){
-          // SQLエラー関連はログに詳細を記したい
-          e.printStackTrace();
-          // ブラウザ側は500エラーと表示
-          response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-          return;
-        }
-        
-    }
-    // それ以外は権限ないので403エラー
-    response.sendError(HttpServletResponse.SC_FORBIDDEN);
   }
   
   // Logicクラスにはint型として問題IDを入れるため

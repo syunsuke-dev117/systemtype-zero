@@ -11,6 +11,8 @@ genreOption.addEventListener("change", function(){
     const xhr = new XMLHttpRequest();
     xhr.open("POST","QuestionSearch");
     xhr.setRequestHeader('content-type', 'application/x-www-form-urlencoded;charset=UTF-8');
+    // Ajax からの通信だとサーバ側(Filter)に伝える目印
+    xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
     
     // 読み方てきにsendが先と思いがちだけど、公式リファレンスを読むと
     // onloadやonerrorといったコールバック関数を先に定義しておくらしい。
@@ -68,6 +70,10 @@ genreOption.addEventListener("change", function(){
                 questionFieldArea.appendChild(clone);
             }
 
+        }else if(xhr.status === 401){
+            // ログインが切れている場合はログイン画面へ戻す
+            alert("ログインの有効期限が切れました。ログインし直してください。");
+            location.href = "Login";
         }else{
             // 通信状態に不具合がおきたばあい
             console.log("エラーステータス:"+ xhr.status);

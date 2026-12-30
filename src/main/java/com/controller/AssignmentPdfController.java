@@ -5,12 +5,10 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
-import com.service.AccountLogin.LoginUser;
 import com.service.AssignmentPdf.AssignmentPdfService;
 import com.service.AssignmentPreview.AssignmentPreviewService;
 import com.service.AssignmentQuestion.AssignmentQuestion;
@@ -20,27 +18,14 @@ public class AssignmentPdfController extends HttpServlet{
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException , IOException, NumberFormatException {
         response.setContentType("text/html; charset=UTF-8");
+        // ログイン・ロールの確認は InstructorFilter が済ませている
 
         int assignmentId;
         try{
             // hiddenの値を取得
             assignmentId = Integer.parseInt(request.getParameter("assignment_id"));
 
-            HttpSession session = request.getSession(false);
-            // セッションがない(ログインせずに他の第三者が開いた場合) loginUserがnullの場合
-            if (session == null || session.getAttribute("loginUser") == null){
-                response.sendRedirect(request.getContextPath() + "/Login");
-                return;
-            }
-            LoginUser loginUser = (LoginUser)session.getAttribute("loginUser");
-
-            // 講師以外のものがアクセスしないようにする
-            if(!"instructor".equals(loginUser.getRole())){
-                response.sendError(HttpServletResponse.SC_FORBIDDEN);
-                return;
-            }
-
-             // 既存のLogic, DAOから課題ごとの問題を抽出する
+            // 既存のLogic, DAOから課題ごとの問題を抽出する
             List<AssignmentQuestion> listAssignment = new AssignmentPreviewService().findAssignmentPreview(assignmentId);
             // 課題ごとの問題をPDF化する
             String pdfStr = new AssignmentPdfService().assignmentPdf(listAssignment);
