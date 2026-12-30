@@ -1,3 +1,4 @@
 target/
 *.class
 src/main/java/com/service/ConnectionManager.java
+CLAUDE.local.md
